@@ -3,421 +3,350 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>图片特效处理器 - 10种华丽特效</title>
+    <title>图片特效大师 - 100种华丽特效</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
             min-height: 100vh;
             color: #fff;
         }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            padding: 30px 0;
-        }
-
+        .container { max-width: 1600px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 30px 0; position: relative; }
         h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd);
+            background-size: 300% 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 10px;
+            animation: gradientShift 5s ease infinite;
         }
-
-        .subtitle {
-            color: #a0a0a0;
-            font-size: 1.1rem;
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
-
+        .subtitle { color: #a0a0a0; font-size: 1.2rem; margin-top: 10px; }
+        .effect-counter {
+            position: absolute; top: 20px; right: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            padding: 10px 20px; border-radius: 30px; font-weight: bold;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
         .upload-section {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px; padding: 50px; text-align: center;
             border: 2px dashed rgba(255, 255, 255, 0.2);
-            margin-bottom: 30px;
-            transition: all 0.3s ease;
-            cursor: pointer;
+            margin-bottom: 30px; transition: all 0.3s ease; cursor: pointer;
         }
-
-        .upload-section:hover {
-            border-color: #48dbfb;
-            background: rgba(72, 219, 251, 0.1);
-        }
-
-        .upload-section.dragover {
-            border-color: #ff6b6b;
-            background: rgba(255, 107, 107, 0.1);
-        }
-
-        .upload-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-
-        .upload-text {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-        }
-
-        #fileInput {
-            display: none;
-        }
-
+        .upload-section:hover { border-color: #48dbfb; background: rgba(72, 219, 251, 0.1); }
+        .upload-section.dragover { border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1); }
+        .upload-icon { font-size: 5rem; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .upload-text { font-size: 1.3rem; margin-bottom: 20px; }
+        #fileInput { display: none; }
         .btn {
             background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white; border: none; padding: 15px 40px;
+            border-radius: 30px; font-size: 1.1rem; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6); }
+        .category-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
+        .category-tab {
+            background: rgba(255, 255, 255, 0.1); border: none; color: white;
+            padding: 10px 20px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease;
         }
-
+        .category-tab:hover { background: rgba(255, 255, 255, 0.2); }
+        .category-tab.active { background: linear-gradient(45deg, #667eea, #764ba2); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
         .effects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px; margin-bottom: 30px; max-height: 350px; overflow-y: auto;
+            padding: 10px; background: rgba(0,0,0,0.2); border-radius: 15px;
         }
-
+        .effects-grid::-webkit-scrollbar { width: 8px; }
+        .effects-grid::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        .effects-grid::-webkit-scrollbar-thumb { background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 4px; }
         .effect-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid transparent;
-            color: white;
-            padding: 15px 20px;
-            border-radius: 15px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            background: rgba(255, 255, 255, 0.08); border: 2px solid transparent;
+            color: white; padding: 12px 8px; border-radius: 12px; font-size: 0.85rem;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
         }
-
-        .effect-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-3px);
-        }
-
-        .effect-btn.active {
-            border-color: #48dbfb;
-            background: rgba(72, 219, 251, 0.2);
-        }
-
-        .effect-btn .icon {
-            font-size: 1.5rem;
-        }
-
-        .canvas-section {
-            display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .canvas-section.show {
-            display: grid;
-        }
-
-        @media (max-width: 900px) {
-            .canvas-section.show {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .canvas-container {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 20px;
-        }
-
-        .canvas-title {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            color: #48dbfb;
-        }
-
-        .canvas-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 300px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        canvas {
-            max-width: 100%;
-            max-height: 500px;
-        }
-
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .download-btn {
-            background: linear-gradient(45deg, #11998e, #38ef7d);
-        }
-
-        .reset-btn {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .loading.show {
-            display: block;
-        }
-
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top-color: #48dbfb;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .slider-container {
-            display: none;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .slider-container.show {
-            display: block;
-        }
-
-        .slider-group {
-            margin-bottom: 15px;
-        }
-
-        .slider-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            height: 8px;
-            -webkit-appearance: none;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-            outline: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #666;
-        }
+        .effect-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+        .effect-btn.active { border-color: #48dbfb; background: rgba(72, 219, 251, 0.2); box-shadow: 0 0 20px rgba(72, 219, 251, 0.3); }
+        .effect-btn .icon { font-size: 1.5rem; }
+        .effect-btn .name { font-size: 0.7rem; text-align: center; }
+        .canvas-section { display: none; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+        .canvas-section.show { display: grid; }
+        @media (max-width: 1000px) { .canvas-section.show { grid-template-columns: 1fr; } }
+        .canvas-container { background: rgba(255, 255, 255, 0.03); border-radius: 20px; padding: 20px; }
+        .canvas-title { font-size: 1.2rem; margin-bottom: 15px; color: #48dbfb; }
+        .canvas-wrapper { display: flex; justify-content: center; align-items: center; min-height: 350px; background: rgba(0, 0, 0, 0.4); border-radius: 15px; overflow: hidden; }
+        canvas { max-width: 100%; max-height: 500px; border-radius: 5px; }
+        .controls-panel { display: none; background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 20px; margin-bottom: 20px; }
+        .controls-panel.show { display: block; }
+        .slider-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .slider-group { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; }
+        .slider-label { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .slider-label span:last-child { color: #48dbfb; font-weight: bold; }
+        input[type="range"] { width: 100%; height: 6px; -webkit-appearance: none; background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 50%; cursor: pointer; }
+        .action-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .download-btn { background: linear-gradient(45deg, #11998e, #38ef7d); }
+        .reset-btn { background: linear-gradient(45deg, #ff6b6b, #ee5a24); }
+        .random-btn { background: linear-gradient(45deg, #f093fb, #f5576c); }
+        .loading { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; flex-direction: column; }
+        .loading.show { display: flex; }
+        .spinner { width: 60px; height: 60px; border: 4px solid rgba(255, 255, 255, 0.3); border-top-color: #48dbfb; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .current-effect { text-align: center; margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .current-effect-name { font-size: 1.5rem; color: #feca57; }
+        .current-effect-desc { color: #888; font-size: 0.9rem; }
+        footer { text-align: center; padding: 30px; color: #555; }
+        .search-box { margin-bottom: 15px; position: relative; }
+        .search-box input { width: 100%; padding: 12px 20px 12px 45px; border: none; border-radius: 25px; background: rgba(255,255,255,0.1); color: white; font-size: 1rem; outline: none; }
+        .search-box input:focus { background: rgba(255,255,255,0.15); box-shadow: 0 0 20px rgba(72, 219, 251, 0.3); }
+        .search-box input::placeholder { color: #666; }
+        .search-box::before { content: "🔍"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>✨ 图片特效处理器</h1>
-            <p class="subtitle">上传图片，体验10种华丽视觉特效</p>
+            <h1>✨ 图片特效大师</h1>
+            <p class="subtitle">100种华丽视觉特效，让你的图片与众不同</p>
+            <div class="effect-counter">💯 100种特效</div>
         </header>
-
         <div class="upload-section" id="uploadSection">
-            <div class="upload-icon">📷</div>
+            <div class="upload-icon">🎨</div>
             <p class="upload-text">拖拽图片到这里，或点击上传</p>
             <button class="btn" onclick="document.getElementById('fileInput').click()">选择图片</button>
             <input type="file" id="fileInput" accept="image/*">
         </div>
-
-        <div class="effects-grid" id="effectsGrid">
-            <button class="effect-btn" data-effect="kaleidoscope">
-                <span class="icon">🔮</span>
-                <span>万花筒</span>
-            </button>
-            <button class="effect-btn" data-effect="mosaic">
-                <span class="icon">💎</span>
-                <span>马赛克玻璃</span>
-            </button>
-            <button class="effect-btn" data-effect="cards">
-                <span class="icon">🃏</span>
-                <span>重叠卡片</span>
-            </button>
-            <button class="effect-btn" data-effect="pixelate">
-                <span class="icon">👾</span>
-                <span>像素化</span>
-            </button>
-            <button class="effect-btn" data-effect="prism">
-                <span class="icon">🌈</span>
-                <span>棱镜折射</span>
-            </button>
-            <button class="effect-btn" data-effect="swirl">
-                <span class="icon">🌀</span>
-                <span>漩涡扭曲</span>
-            </button>
-            <button class="effect-btn" data-effect="ripple">
-                <span class="icon">💧</span>
-                <span>波纹水波</span>
-            </button>
-            <button class="effect-btn" data-effect="triangulate">
-                <span class="icon">📐</span>
-                <span>三角剖分</span>
-            </button>
-            <button class="effect-btn" data-effect="mirror">
-                <span class="icon">🪞</span>
-                <span>镜像拼贴</span>
-            </button>
-            <button class="effect-btn" data-effect="glitch">
-                <span class="icon">📺</span>
-                <span>故障艺术</span>
-            </button>
+        <div class="current-effect" id="currentEffect" style="display: none;">
+            <div class="current-effect-name" id="effectName">-</div>
+            <div class="current-effect-desc" id="effectDesc">-</div>
         </div>
-
-        <div class="slider-container" id="sliderContainer">
-            <div class="slider-group">
-                <div class="slider-label">
-                    <span>特效强度</span>
-                    <span id="intensityValue">50</span>
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="search-box" id="searchBox" style="display: none;">
+            <input type="text" id="searchInput" placeholder="搜索特效...">
+        </div>
+        <div class="effects-grid" id="effectsGrid"></div>
+        <div class="controls-panel" id="controlsPanel">
+            <div class="slider-row">
+                <div class="slider-group">
+                    <div class="slider-label"><span>特效强度</span><span id="intensityValue">50</span></div>
+                    <input type="range" id="intensity" min="1" max="100" value="50">
                 </div>
-                <input type="range" id="intensity" min="1" max="100" value="50">
+                <div class="slider-group">
+                    <div class="slider-label"><span>特效参数</span><span id="param2Value">50</span></div>
+                    <input type="range" id="param2" min="1" max="100" value="50">
+                </div>
             </div>
         </div>
-
-        <div class="loading" id="loading">
-            <div class="spinner"></div>
-            <p>正在处理图片...</p>
-        </div>
-
         <div class="canvas-section" id="canvasSection">
             <div class="canvas-container">
                 <h3 class="canvas-title">📷 原始图片</h3>
-                <div class="canvas-wrapper">
-                    <canvas id="originalCanvas"></canvas>
-                </div>
+                <div class="canvas-wrapper"><canvas id="originalCanvas"></canvas></div>
             </div>
             <div class="canvas-container">
                 <h3 class="canvas-title">✨ 特效预览</h3>
-                <div class="canvas-wrapper">
-                    <canvas id="effectCanvas"></canvas>
-                </div>
+                <div class="canvas-wrapper"><canvas id="effectCanvas"></canvas></div>
             </div>
         </div>
-
         <div class="action-buttons" id="actionButtons" style="display: none;">
+            <button class="btn random-btn" onclick="randomEffect()">🎲 随机特效</button>
             <button class="btn download-btn" onclick="downloadImage()">💾 下载图片</button>
             <button class="btn reset-btn" onclick="resetImage()">🔄 重新上传</button>
         </div>
-
-        <footer>
-            <p>使用 Canvas API 实现 | 所有处理在本地完成，不会上传图片</p>
-        </footer>
+        <footer><p>Canvas API实现 | 本地处理不上传 | 100种特效</p></footer>
     </div>
+    <div class="loading" id="loading"><div class="spinner"></div><p>正在处理...</p></div>
 
     <script>
-        let originalImage = null;
-        let currentEffect = null;
+        const effects = [
+            // 经典滤镜 1-15
+            { id: 'grayscale', name: '黑白', icon: '⬛', category: 'classic', desc: '经典黑白效果' },
+            { id: 'sepia', name: '复古棕', icon: '🟤', category: 'classic', desc: '怀旧复古色调' },
+            { id: 'invert', name: '反色', icon: '🔄', category: 'classic', desc: '颜色完全反转' },
+            { id: 'brightness', name: '高亮', icon: '☀️', category: 'classic', desc: '提高图片亮度' },
+            { id: 'darkness', name: '暗黑', icon: '🌑', category: 'classic', desc: '降低图片亮度' },
+            { id: 'contrast', name: '高对比', icon: '◐', category: 'classic', desc: '增强对比度' },
+            { id: 'saturate', name: '饱和', icon: '🌈', category: 'classic', desc: '增加色彩饱和度' },
+            { id: 'desaturate', name: '褪色', icon: '🌫️', category: 'classic', desc: '降低色彩饱和度' },
+            { id: 'hueRotate', name: '色相旋转', icon: '🎡', category: 'classic', desc: '改变整体色调' },
+            { id: 'warm', name: '暖色调', icon: '🔥', category: 'classic', desc: '温暖的色彩' },
+            { id: 'cool', name: '冷色调', icon: '❄️', category: 'classic', desc: '清冷的色彩' },
+            { id: 'vintage', name: '老照片', icon: '📜', category: 'classic', desc: '泛黄老照片效果' },
+            { id: 'polaroid', name: '宝丽来', icon: '📸', category: 'classic', desc: '即时成像风格' },
+            { id: 'blackGold', name: '黑金', icon: '💛', category: 'classic', desc: '黑金配色' },
+            { id: 'cyberpunk', name: '赛博朋克', icon: '🤖', category: 'classic', desc: '霓虹科幻风' },
+            // 模糊效果 16-25
+            { id: 'blur', name: '高斯模糊', icon: '🌁', category: 'blur', desc: '柔和的模糊效果' },
+            { id: 'motionBlur', name: '动感模糊', icon: '💨', category: 'blur', desc: '运动模糊效果' },
+            { id: 'radialBlur', name: '径向模糊', icon: '🎯', category: 'blur', desc: '从中心向外模糊' },
+            { id: 'zoomBlur', name: '缩放模糊', icon: '🔍', category: 'blur', desc: '变焦模糊效果' },
+            { id: 'tiltShift', name: '移轴', icon: '🏙️', category: 'blur', desc: '微缩模型效果' },
+            { id: 'bokeh', name: '散景', icon: '✨', category: 'blur', desc: '梦幻光斑效果' },
+            { id: 'softFocus', name: '柔焦', icon: '🌸', category: 'blur', desc: '柔和梦幻效果' },
+            { id: 'spinBlur', name: '旋转模糊', icon: '🌀', category: 'blur', desc: '旋转运动模糊' },
+            { id: 'surfaceBlur', name: '表面模糊', icon: '🧴', category: 'blur', desc: '保边模糊效果' },
+            { id: 'lensBlur', name: '镜头模糊', icon: '📷', category: 'blur', desc: '镜头景深效果' },
+            // 扭曲变形 26-40
+            { id: 'swirl', name: '漩涡', icon: '🌀', category: 'distort', desc: '螺旋扭曲效果' },
+            { id: 'ripple', name: '水波纹', icon: '💧', category: 'distort', desc: '水面涟漪效果' },
+            { id: 'wave', name: '波浪', icon: '🌊', category: 'distort', desc: '波浪形变形' },
+            { id: 'fisheye', name: '鱼眼', icon: '🐟', category: 'distort', desc: '鱼眼镜头效果' },
+            { id: 'bulge', name: '膨胀', icon: '🎈', category: 'distort', desc: '中心膨胀效果' },
+            { id: 'pinch', name: '挤压', icon: '🤏', category: 'distort', desc: '中心收缩效果' },
+            { id: 'spherize', name: '球面化', icon: '🔮', category: 'distort', desc: '球形扭曲效果' },
+            { id: 'zigzag', name: '锯齿', icon: '⚡', category: 'distort', desc: '锯齿波纹效果' },
+            { id: 'twist', name: '扭转', icon: '🔀', category: 'distort', desc: '旋转扭曲效果' },
+            { id: 'squeeze', name: '压缩', icon: '📦', category: 'distort', desc: '水平压缩效果' },
+            { id: 'stretch', name: '拉伸', icon: '↔️', category: 'distort', desc: '水平拉伸效果' },
+            { id: 'shear', name: '切变', icon: '📐', category: 'distort', desc: '倾斜变形效果' },
+            { id: 'polar', name: '极坐标', icon: '🧭', category: 'distort', desc: '极坐标变换' },
+            { id: 'explosion', name: '爆炸', icon: '💥', category: 'distort', desc: '碎片爆炸效果' },
+            { id: 'blackHole', name: '黑洞', icon: '🕳️', category: 'distort', desc: '黑洞吸引效果' },
+            // 几何效果 41-55
+            { id: 'kaleidoscope', name: '万花筒', icon: '🔮', category: 'geometric', desc: '对称万花筒' },
+            { id: 'mirror', name: '镜像', icon: '🪞', category: 'geometric', desc: '四象限镜像' },
+            { id: 'mirror3', name: '三重镜像', icon: '🔺', category: 'geometric', desc: '三角形镜像' },
+            { id: 'tiles', name: '瓷砖', icon: '🧱', category: 'geometric', desc: '重复平铺' },
+            { id: 'hexTiles', name: '蜂窝', icon: '🐝', category: 'geometric', desc: '六边形平铺' },
+            { id: 'triangulate', name: '三角剖分', icon: '📐', category: 'geometric', desc: 'Low Poly风格' },
+            { id: 'voronoi', name: '泰森多边形', icon: '🔷', category: 'geometric', desc: '晶格化效果' },
+            { id: 'circlepack', name: '圆形堆叠', icon: '⭕', category: 'geometric', desc: '圆形填充效果' },
+            { id: 'spiral', name: '螺旋', icon: '🌀', category: 'geometric', desc: '螺旋排列效果' },
+            { id: 'slices', name: '切片', icon: '🍕', category: 'geometric', desc: '放射切片效果' },
+            { id: 'offset', name: '错位', icon: '📊', category: 'geometric', desc: '条纹错位效果' },
+            { id: 'weave', name: '编织', icon: '🧶', category: 'geometric', desc: '交织纹理效果' },
+            { id: 'blinds', name: '百叶窗', icon: '🪟', category: 'geometric', desc: '百叶窗效果' },
+            { id: 'shatter', name: '碎片', icon: '💔', category: 'geometric', desc: '玻璃碎片效果' },
+            { id: 'puzzle', name: '拼图', icon: '🧩', category: 'geometric', desc: '拼图块效果' },
+            // 像素效果 56-65
+            { id: 'pixelate', name: '像素化', icon: '👾', category: 'pixel', desc: '复古像素风格' },
+            { id: 'mosaic', name: '马赛克', icon: '💎', category: 'pixel', desc: '马赛克玻璃' },
+            { id: 'halftone', name: '半调', icon: '⚫', category: 'pixel', desc: '网点印刷效果' },
+            { id: 'dots', name: '圆点', icon: '🔵', category: 'pixel', desc: '圆点阵列效果' },
+            { id: 'crosshatch', name: '交叉线', icon: '✖️', category: 'pixel', desc: '交叉线绘风格' },
+            { id: 'pointillism', name: '点彩', icon: '🎨', category: 'pixel', desc: '印象派点彩' },
+            { id: 'ascii', name: 'ASCII', icon: '💻', category: 'pixel', desc: '字符画效果' },
+            { id: 'ledScreen', name: 'LED屏', icon: '📺', category: 'pixel', desc: 'LED显示屏' },
+            { id: 'diamond', name: '钻石', icon: '💠', category: 'pixel', desc: '钻石像素效果' },
+            { id: 'scanlines', name: '扫描线', icon: '📡', category: 'pixel', desc: 'CRT扫描线' },
+            // 艺术效果 66-80
+            { id: 'oilPaint', name: '油画', icon: '🖼️', category: 'artistic', desc: '油画笔触效果' },
+            { id: 'watercolor', name: '水彩', icon: '🎨', category: 'artistic', desc: '水彩画效果' },
+            { id: 'sketch', name: '素描', icon: '✏️', category: 'artistic', desc: '铅笔素描效果' },
+            { id: 'colorSketch', name: '彩铅', icon: '🖍️', category: 'artistic', desc: '彩色铅笔效果' },
+            { id: 'inkWash', name: '水墨', icon: '🖌️', category: 'artistic', desc: '中国水墨画' },
+            { id: 'comic', name: '漫画', icon: '💬', category: 'artistic', desc: '漫画风格' },
+            { id: 'posterize', name: '色调分离', icon: '🎭', category: 'artistic', desc: '减少色阶' },
+            { id: 'threshold', name: '阈值', icon: '⬜', category: 'artistic', desc: '黑白阈值' },
+            { id: 'solarize', name: '过曝', icon: '🌞', category: 'artistic', desc: '曝光过度效果' },
+            { id: 'neon', name: '霓虹', icon: '💡', category: 'artistic', desc: '霓虹发光效果' },
+            { id: 'emboss', name: '浮雕', icon: '🗿', category: 'artistic', desc: '立体浮雕效果' },
+            { id: 'relief', name: '浅浮雕', icon: '🏛️', category: 'artistic', desc: '浅色浮雕效果' },
+            { id: 'woodcut', name: '木刻', icon: '🪵', category: 'artistic', desc: '木刻版画效果' },
+            { id: 'stainedGlass', name: '彩绘玻璃', icon: '🏰', category: 'artistic', desc: '教堂玻璃效果' },
+            { id: 'popup', name: '立体画', icon: '📚', category: 'artistic', desc: '纸雕立体效果' },
+            // 光效 81-90
+            { id: 'glow', name: '发光', icon: '✨', category: 'light', desc: '柔和光晕效果' },
+            { id: 'bloom', name: '光溢出', icon: '🌟', category: 'light', desc: '高光溢出效果' },
+            { id: 'vignette', name: '暗角', icon: '🔲', category: 'light', desc: '四角渐暗效果' },
+            { id: 'spotlight', name: '聚光灯', icon: '🔦', category: 'light', desc: '聚光照射效果' },
+            { id: 'godrays', name: '神光', icon: '☀️', category: 'light', desc: '丁达尔光线' },
+            { id: 'rainbow', name: '彩虹', icon: '🌈', category: 'light', desc: '彩虹光效' },
+            { id: 'prism', name: '棱镜', icon: '🔺', category: 'light', desc: 'RGB分离' },
+            { id: 'flare', name: '镜头光晕', icon: '💫', category: 'light', desc: '光晕效果' },
+            { id: 'gradient', name: '渐变映射', icon: '🎨', category: 'light', desc: '双色调渐变' },
+            { id: 'xray', name: 'X光', icon: '☢️', category: 'light', desc: 'X光透视效果' },
+            // 故障艺术 91-100
+            { id: 'glitch', name: '故障', icon: '📺', category: 'glitch', desc: 'RGB故障效果' },
+            { id: 'vhs', name: 'VHS', icon: '📼', category: 'glitch', desc: '录像带效果' },
+            { id: 'noise', name: '噪点', icon: '📡', category: 'glitch', desc: '添加噪点' },
+            { id: 'corrupt', name: '损坏', icon: '💀', category: 'glitch', desc: '数据损坏效果' },
+            { id: 'datamosh', name: '数据错位', icon: '🔀', category: 'glitch', desc: '像素错位效果' },
+            { id: 'chromatic', name: '色差', icon: '🌙', category: 'glitch', desc: '色彩偏移效果' },
+            { id: 'interference', name: '干扰', icon: '📶', category: 'glitch', desc: '信号干扰效果' },
+            { id: 'badSignal', name: '信号差', icon: '📵', category: 'glitch', desc: '电视信号不良' },
+            { id: 'cards', name: '重叠卡片', icon: '🃏', category: 'glitch', desc: '照片卡片堆叠' },
+            { id: 'fracture', name: '断裂', icon: '⚡', category: 'glitch', desc: '裂痕断裂效果' }
+        ];
 
-        const uploadSection = document.getElementById('uploadSection');
-        const fileInput = document.getElementById('fileInput');
-        const canvasSection = document.getElementById('canvasSection');
-        const originalCanvas = document.getElementById('originalCanvas');
-        const effectCanvas = document.getElementById('effectCanvas');
-        const originalCtx = originalCanvas.getContext('2d');
-        const effectCtx = effectCanvas.getContext('2d');
-        const loading = document.getElementById('loading');
-        const actionButtons = document.getElementById('actionButtons');
-        const sliderContainer = document.getElementById('sliderContainer');
-        const intensitySlider = document.getElementById('intensity');
-        const intensityValue = document.getElementById('intensityValue');
+        const categories = [
+            { id: 'all', name: '全部', icon: '🌟' },
+            { id: 'classic', name: '经典滤镜', icon: '🎨' },
+            { id: 'blur', name: '模糊效果', icon: '🌁' },
+            { id: 'distort', name: '扭曲变形', icon: '🌀' },
+            { id: 'geometric', name: '几何效果', icon: '📐' },
+            { id: 'pixel', name: '像素效果', icon: '👾' },
+            { id: 'artistic', name: '艺术效果', icon: '🖼️' },
+            { id: 'light', name: '光效', icon: '✨' },
+            { id: 'glitch', name: '故障艺术', icon: '📺' }
+        ];
 
-        // 拖拽上传
-        uploadSection.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadSection.classList.add('dragover');
-        });
+        let originalImage = null, currentEffect = null, currentCategory = 'all';
+        const $ = id => document.getElementById(id);
+        const uploadSection = $('uploadSection'), fileInput = $('fileInput'), canvasSection = $('canvasSection');
+        const originalCanvas = $('originalCanvas'), effectCanvas = $('effectCanvas');
+        const originalCtx = originalCanvas.getContext('2d'), effectCtx = effectCanvas.getContext('2d');
+        const loading = $('loading'), actionButtons = $('actionButtons'), controlsPanel = $('controlsPanel');
+        const intensitySlider = $('intensity'), intensityValue = $('intensityValue');
+        const param2Slider = $('param2'), param2Value = $('param2Value');
+        const effectsGrid = $('effectsGrid'), categoryTabs = $('categoryTabs');
+        const currentEffectDiv = $('currentEffect'), effectNameDiv = $('effectName'), effectDescDiv = $('effectDesc');
+        const searchBox = $('searchBox'), searchInput = $('searchInput');
 
-        uploadSection.addEventListener('dragleave', () => {
-            uploadSection.classList.remove('dragover');
-        });
+        function init() {
+            categoryTabs.innerHTML = categories.map(c => `<button class="category-tab ${c.id === 'all' ? 'active' : ''}" data-category="${c.id}">${c.icon} ${c.name}</button>`).join('');
+            categoryTabs.querySelectorAll('.category-tab').forEach(t => t.addEventListener('click', () => {
+                document.querySelectorAll('.category-tab').forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+                currentCategory = t.dataset.category;
+                renderEffects();
+            }));
+            renderEffects();
+            setupEventListeners();
+        }
 
-        uploadSection.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadSection.classList.remove('dragover');
-            const file = e.dataTransfer.files[0];
-            if (file && file.type.startsWith('image/')) {
-                loadImage(file);
-            }
-        });
+        function renderEffects(filter = '') {
+            let filtered = effects;
+            if (currentCategory !== 'all') filtered = filtered.filter(e => e.category === currentCategory);
+            if (filter) { const f = filter.toLowerCase(); filtered = filtered.filter(e => e.name.toLowerCase().includes(f) || e.desc.toLowerCase().includes(f)); }
+            effectsGrid.innerHTML = filtered.map(e => `<button class="effect-btn ${currentEffect === e.id ? 'active' : ''}" data-effect="${e.id}"><span class="icon">${e.icon}</span><span class="name">${e.name}</span></button>`).join('');
+            effectsGrid.querySelectorAll('.effect-btn').forEach(b => b.addEventListener('click', () => {
+                if (!originalImage) { alert('请先上传图片！'); return; }
+                document.querySelectorAll('.effect-btn').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                currentEffect = b.dataset.effect;
+                const info = effects.find(e => e.id === currentEffect);
+                effectNameDiv.textContent = info.icon + ' ' + info.name;
+                effectDescDiv.textContent = info.desc;
+                currentEffectDiv.style.display = 'block';
+                applyEffect(currentEffect);
+            }));
+        }
 
-        uploadSection.addEventListener('click', (e) => {
-            if (e.target.tagName !== 'BUTTON') {
-                fileInput.click();
-            }
-        });
-
-        fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                loadImage(file);
-            }
-        });
+        function setupEventListeners() {
+            uploadSection.addEventListener('dragover', e => { e.preventDefault(); uploadSection.classList.add('dragover'); });
+            uploadSection.addEventListener('dragleave', () => uploadSection.classList.remove('dragover'));
+            uploadSection.addEventListener('drop', e => { e.preventDefault(); uploadSection.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) loadImage(f); });
+            uploadSection.addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') fileInput.click(); });
+            fileInput.addEventListener('change', e => { if (e.target.files[0]) loadImage(e.target.files[0]); });
+            intensitySlider.addEventListener('input', e => { intensityValue.textContent = e.target.value; if (currentEffect) applyEffect(currentEffect); });
+            param2Slider.addEventListener('input', e => { param2Value.textContent = e.target.value; if (currentEffect) applyEffect(currentEffect); });
+            searchInput.addEventListener('input', e => renderEffects(e.target.value));
+        }
 
         function loadImage(file) {
             const reader = new FileReader();
-            reader.onload = (e) => {
+            reader.onload = e => {
                 const img = new Image();
-                img.onload = () => {
-                    originalImage = img;
-                    setupCanvases(img);
-                    uploadSection.style.display = 'none';
-                    canvasSection.classList.add('show');
-                    actionButtons.style.display = 'flex';
-                    sliderContainer.classList.add('show');
-                };
+                img.onload = () => { originalImage = img; setupCanvases(img); uploadSection.style.display = 'none'; canvasSection.classList.add('show'); actionButtons.style.display = 'flex'; controlsPanel.classList.add('show'); searchBox.style.display = 'block'; };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
@@ -425,533 +354,164 @@
 
         function setupCanvases(img) {
             const maxSize = 600;
-            let width = img.width;
-            let height = img.height;
-
-            if (width > maxSize || height > maxSize) {
-                if (width > height) {
-                    height = (height / width) * maxSize;
-                    width = maxSize;
-                } else {
-                    width = (width / height) * maxSize;
-                    height = maxSize;
-                }
-            }
-
-            originalCanvas.width = effectCanvas.width = width;
-            originalCanvas.height = effectCanvas.height = height;
-
-            originalCtx.drawImage(img, 0, 0, width, height);
-            effectCtx.drawImage(img, 0, 0, width, height);
+            let w = img.width, h = img.height;
+            if (w > maxSize || h > maxSize) { if (w > h) { h = (h / w) * maxSize; w = maxSize; } else { w = (w / h) * maxSize; h = maxSize; } }
+            originalCanvas.width = effectCanvas.width = Math.floor(w);
+            originalCanvas.height = effectCanvas.height = Math.floor(h);
+            originalCtx.drawImage(img, 0, 0, w, h);
+            effectCtx.drawImage(img, 0, 0, w, h);
         }
-
-        // 特效按钮
-        document.querySelectorAll('.effect-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.effect-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentEffect = btn.dataset.effect;
-                applyEffect(currentEffect);
-            });
-        });
-
-        intensitySlider.addEventListener('input', (e) => {
-            intensityValue.textContent = e.target.value;
-            if (currentEffect) {
-                applyEffect(currentEffect);
-            }
-        });
 
         function applyEffect(effect) {
             if (!originalImage) return;
-
             loading.classList.add('show');
-
             setTimeout(() => {
-                const intensity = intensitySlider.value / 50;
-
-                switch(effect) {
-                    case 'kaleidoscope':
-                        applyKaleidoscope(intensity);
-                        break;
-                    case 'mosaic':
-                        applyMosaic(intensity);
-                        break;
-                    case 'cards':
-                        applyCards(intensity);
-                        break;
-                    case 'pixelate':
-                        applyPixelate(intensity);
-                        break;
-                    case 'prism':
-                        applyPrism(intensity);
-                        break;
-                    case 'swirl':
-                        applySwirl(intensity);
-                        break;
-                    case 'ripple':
-                        applyRipple(intensity);
-                        break;
-                    case 'triangulate':
-                        applyTriangulate(intensity);
-                        break;
-                    case 'mirror':
-                        applyMirror(intensity);
-                        break;
-                    case 'glitch':
-                        applyGlitch(intensity);
-                        break;
-                }
-
+                const intensity = intensitySlider.value / 50, param2 = param2Slider.value / 50;
+                const w = effectCanvas.width, h = effectCanvas.height;
+                effectCtx.clearRect(0, 0, w, h);
+                effectCtx.drawImage(originalCanvas, 0, 0);
+                const fn = effectFunctions[effect];
+                if (fn) fn(intensity, param2);
                 loading.classList.remove('show');
-            }, 50);
+            }, 30);
         }
 
-        // 1. 万花筒效果
-        function applyKaleidoscope(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const segments = Math.floor(6 + intensity * 6);
-
-            effectCtx.clearRect(0, 0, w, h);
-            effectCtx.save();
-
-            const centerX = w / 2;
-            const centerY = h / 2;
-            const radius = Math.max(w, h);
-
-            for (let i = 0; i < segments; i++) {
-                effectCtx.save();
-                effectCtx.translate(centerX, centerY);
-                effectCtx.rotate((i * 2 * Math.PI) / segments);
-
-                if (i % 2 === 1) {
-                    effectCtx.scale(-1, 1);
-                }
-
-                effectCtx.beginPath();
-                effectCtx.moveTo(0, 0);
-                effectCtx.arc(0, 0, radius, 0, Math.PI / (segments / 2));
-                effectCtx.closePath();
-                effectCtx.clip();
-
-                effectCtx.drawImage(originalCanvas, -centerX, -centerY);
-                effectCtx.restore();
-            }
-
-            effectCtx.restore();
-        }
-
-        // 2. 马赛克玻璃效果
-        function applyMosaic(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const tileSize = Math.max(5, 40 - intensity * 15);
-
-            effectCtx.clearRect(0, 0, w, h);
-
-            const imageData = originalCtx.getImageData(0, 0, w, h);
-
-            for (let y = 0; y < h; y += tileSize) {
-                for (let x = 0; x < w; x += tileSize) {
-                    const offsetX = (Math.random() - 0.5) * tileSize * 0.5 * intensity;
-                    const offsetY = (Math.random() - 0.5) * tileSize * 0.5 * intensity;
-
-                    const sampleX = Math.min(w - 1, Math.max(0, Math.floor(x + tileSize / 2)));
-                    const sampleY = Math.min(h - 1, Math.max(0, Math.floor(y + tileSize / 2)));
-                    const i = (sampleY * w + sampleX) * 4;
-
-                    const r = imageData.data[i];
-                    const g = imageData.data[i + 1];
-                    const b = imageData.data[i + 2];
-
-                    effectCtx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
-
-                    effectCtx.save();
-                    effectCtx.translate(x + tileSize / 2 + offsetX, y + tileSize / 2 + offsetY);
-                    effectCtx.rotate((Math.random() - 0.5) * 0.3 * intensity);
-
-                    // 绘制不规则多边形
-                    effectCtx.beginPath();
-                    const sides = 4 + Math.floor(Math.random() * 3);
-                    for (let s = 0; s < sides; s++) {
-                        const angle = (s / sides) * Math.PI * 2;
-                        const r = tileSize / 2 * (0.8 + Math.random() * 0.4);
-                        const px = Math.cos(angle) * r;
-                        const py = Math.sin(angle) * r;
-                        if (s === 0) effectCtx.moveTo(px, py);
-                        else effectCtx.lineTo(px, py);
-                    }
-                    effectCtx.closePath();
-                    effectCtx.fill();
-
-                    effectCtx.strokeStyle = 'rgba(255,255,255,0.3)';
-                    effectCtx.lineWidth = 1;
-                    effectCtx.stroke();
-
-                    effectCtx.restore();
-                }
-            }
-        }
-
-        // 3. 重叠卡片效果
-        function applyCards(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const cardCount = Math.floor(5 + intensity * 10);
-
-            effectCtx.clearRect(0, 0, w, h);
-            effectCtx.fillStyle = '#1a1a2e';
-            effectCtx.fillRect(0, 0, w, h);
-
-            const cardWidth = w * 0.6;
-            const cardHeight = h * 0.6;
-
-            for (let i = 0; i < cardCount; i++) {
-                effectCtx.save();
-
-                const x = w / 2 + (Math.random() - 0.5) * w * 0.4 * intensity;
-                const y = h / 2 + (Math.random() - 0.5) * h * 0.4 * intensity;
-                const rotation = (Math.random() - 0.5) * 0.5 * intensity;
-                const scale = 0.3 + Math.random() * 0.4;
-
-                effectCtx.translate(x, y);
-                effectCtx.rotate(rotation);
-                effectCtx.scale(scale, scale);
-
-                // 卡片阴影
-                effectCtx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-                effectCtx.shadowBlur = 20;
-                effectCtx.shadowOffsetX = 5;
-                effectCtx.shadowOffsetY = 5;
-
-                // 绘制卡片边框
-                effectCtx.fillStyle = '#fff';
-                effectCtx.fillRect(-cardWidth / 2 - 10, -cardHeight / 2 - 10, cardWidth + 20, cardHeight + 20);
-
-                // 绘制图片
-                effectCtx.drawImage(originalCanvas, -cardWidth / 2, -cardHeight / 2, cardWidth, cardHeight);
-
-                effectCtx.restore();
-            }
-        }
-
-        // 4. 像素化效果
-        function applyPixelate(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const pixelSize = Math.max(2, Math.floor(30 * intensity));
-
-            effectCtx.clearRect(0, 0, w, h);
-
-            // 先缩小
-            const tempCanvas = document.createElement('canvas');
-            const tempCtx = tempCanvas.getContext('2d');
-            tempCanvas.width = Math.ceil(w / pixelSize);
-            tempCanvas.height = Math.ceil(h / pixelSize);
-
-            tempCtx.drawImage(originalCanvas, 0, 0, tempCanvas.width, tempCanvas.height);
-
-            // 再放大
-            effectCtx.imageSmoothingEnabled = false;
-            effectCtx.drawImage(tempCanvas, 0, 0, w, h);
-            effectCtx.imageSmoothingEnabled = true;
-        }
-
-        // 5. 棱镜折射效果 (RGB分离)
-        function applyPrism(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const offset = Math.floor(10 * intensity);
-
-            effectCtx.clearRect(0, 0, w, h);
-
-            // 红色通道
-            effectCtx.globalCompositeOperation = 'source-over';
-            effectCtx.drawImage(originalCanvas, offset, 0);
-            const redData = effectCtx.getImageData(0, 0, w, h);
-
-            // 绿色通道
-            effectCtx.clearRect(0, 0, w, h);
-            effectCtx.drawImage(originalCanvas, 0, 0);
-            const greenData = effectCtx.getImageData(0, 0, w, h);
-
-            // 蓝色通道
-            effectCtx.clearRect(0, 0, w, h);
-            effectCtx.drawImage(originalCanvas, -offset, 0);
-            const blueData = effectCtx.getImageData(0, 0, w, h);
-
-            // 合并通道
-            const output = effectCtx.createImageData(w, h);
-            for (let i = 0; i < output.data.length; i += 4) {
-                output.data[i] = redData.data[i];
-                output.data[i + 1] = greenData.data[i + 1];
-                output.data[i + 2] = blueData.data[i + 2];
-                output.data[i + 3] = 255;
-            }
-
-            effectCtx.putImageData(output, 0, 0);
-        }
-
-        // 6. 漩涡扭曲效果
-        function applySwirl(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const sourceData = originalCtx.getImageData(0, 0, w, h);
-            const output = effectCtx.createImageData(w, h);
-
-            const centerX = w / 2;
-            const centerY = h / 2;
-            const radius = Math.min(w, h) / 2;
-            const twistAmount = intensity * 3;
-
-            for (let y = 0; y < h; y++) {
-                for (let x = 0; x < w; x++) {
-                    const dx = x - centerX;
-                    const dy = y - centerY;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    let srcX = x, srcY = y;
-
-                    if (distance < radius) {
-                        const percent = (radius - distance) / radius;
-                        const theta = percent * percent * twistAmount;
-                        const sin = Math.sin(theta);
-                        const cos = Math.cos(theta);
-
-                        srcX = Math.floor(dx * cos - dy * sin + centerX);
-                        srcY = Math.floor(dx * sin + dy * cos + centerY);
-                    }
-
-                    srcX = Math.max(0, Math.min(w - 1, srcX));
-                    srcY = Math.max(0, Math.min(h - 1, srcY));
-
-                    const srcI = (srcY * w + srcX) * 4;
-                    const dstI = (y * w + x) * 4;
-
-                    output.data[dstI] = sourceData.data[srcI];
-                    output.data[dstI + 1] = sourceData.data[srcI + 1];
-                    output.data[dstI + 2] = sourceData.data[srcI + 2];
-                    output.data[dstI + 3] = sourceData.data[srcI + 3];
-                }
-            }
-
-            effectCtx.putImageData(output, 0, 0);
-        }
-
-        // 7. 波纹水波效果
-        function applyRipple(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const sourceData = originalCtx.getImageData(0, 0, w, h);
-            const output = effectCtx.createImageData(w, h);
-
-            const centerX = w / 2;
-            const centerY = h / 2;
-            const wavelength = 30 / intensity;
-            const amplitude = 10 * intensity;
-
-            for (let y = 0; y < h; y++) {
-                for (let x = 0; x < w; x++) {
-                    const dx = x - centerX;
-                    const dy = y - centerY;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    const wave = Math.sin(distance / wavelength) * amplitude;
-                    const angle = Math.atan2(dy, dx);
-
-                    let srcX = Math.floor(x + Math.cos(angle) * wave);
-                    let srcY = Math.floor(y + Math.sin(angle) * wave);
-
-                    srcX = Math.max(0, Math.min(w - 1, srcX));
-                    srcY = Math.max(0, Math.min(h - 1, srcY));
-
-                    const srcI = (srcY * w + srcX) * 4;
-                    const dstI = (y * w + x) * 4;
-
-                    output.data[dstI] = sourceData.data[srcI];
-                    output.data[dstI + 1] = sourceData.data[srcI + 1];
-                    output.data[dstI + 2] = sourceData.data[srcI + 2];
-                    output.data[dstI + 3] = sourceData.data[srcI + 3];
-                }
-            }
-
-            effectCtx.putImageData(output, 0, 0);
-        }
-
-        // 8. 三角剖分效果 (Low Poly)
-        function applyTriangulate(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-            const pointCount = Math.floor(50 + intensity * 200);
-
-            effectCtx.clearRect(0, 0, w, h);
-
-            const imageData = originalCtx.getImageData(0, 0, w, h);
-
-            // 生成随机点
-            const points = [];
-            points.push([0, 0], [w, 0], [0, h], [w, h]);
-            for (let i = 0; i < pointCount; i++) {
-                points.push([Math.random() * w, Math.random() * h]);
-            }
-
-            // 简单的三角剖分 (使用 Delaunay-like approach)
-            const triangles = delaunayTriangulate(points, w, h);
-
-            triangles.forEach(tri => {
-                const [p1, p2, p3] = tri;
-                const centerX = (p1[0] + p2[0] + p3[0]) / 3;
-                const centerY = (p1[1] + p2[1] + p3[1]) / 3;
-
-                const sx = Math.max(0, Math.min(w - 1, Math.floor(centerX)));
-                const sy = Math.max(0, Math.min(h - 1, Math.floor(centerY)));
-                const i = (sy * w + sx) * 4;
-
-                const r = imageData.data[i];
-                const g = imageData.data[i + 1];
-                const b = imageData.data[i + 2];
-
-                effectCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-                effectCtx.beginPath();
-                effectCtx.moveTo(p1[0], p1[1]);
-                effectCtx.lineTo(p2[0], p2[1]);
-                effectCtx.lineTo(p3[0], p3[1]);
-                effectCtx.closePath();
-                effectCtx.fill();
-            });
-        }
-
-        // 简单的三角剖分实现
-        function delaunayTriangulate(points, w, h) {
-            const triangles = [];
-            const gridSize = 50;
-
-            for (let y = 0; y < h; y += gridSize) {
-                for (let x = 0; x < w; x += gridSize) {
-                    const nearPoints = points.filter(p =>
-                        p[0] >= x - gridSize && p[0] <= x + gridSize * 2 &&
-                        p[1] >= y - gridSize && p[1] <= y + gridSize * 2
-                    ).slice(0, 6);
-
-                    if (nearPoints.length >= 3) {
-                        triangles.push([nearPoints[0], nearPoints[1], nearPoints[2]]);
-                        if (nearPoints.length >= 4) {
-                            triangles.push([nearPoints[0], nearPoints[2], nearPoints[3]]);
-                        }
-                    }
-                }
-            }
-
-            return triangles;
-        }
-
-        // 9. 镜像拼贴效果
-        function applyMirror(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-
-            effectCtx.clearRect(0, 0, w, h);
-
-            const hw = w / 2;
-            const hh = h / 2;
-
-            // 左上
-            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
-
-            // 右上 (水平翻转)
-            effectCtx.save();
-            effectCtx.translate(w, 0);
-            effectCtx.scale(-1, 1);
-            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
-            effectCtx.restore();
-
-            // 左下 (垂直翻转)
-            effectCtx.save();
-            effectCtx.translate(0, h);
-            effectCtx.scale(1, -1);
-            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
-            effectCtx.restore();
-
-            // 右下 (双向翻转)
-            effectCtx.save();
-            effectCtx.translate(w, h);
-            effectCtx.scale(-1, -1);
-            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
-            effectCtx.restore();
-
-            // 添加混合效果
-            if (intensity > 1) {
-                effectCtx.globalAlpha = 0.3;
-                effectCtx.globalCompositeOperation = 'overlay';
-                effectCtx.drawImage(originalCanvas, 0, 0, w, h);
-                effectCtx.globalAlpha = 1;
-                effectCtx.globalCompositeOperation = 'source-over';
-            }
-        }
-
-        // 10. 故障艺术效果 (Glitch)
-        function applyGlitch(intensity) {
-            const w = effectCanvas.width;
-            const h = effectCanvas.height;
-
-            effectCtx.drawImage(originalCanvas, 0, 0);
-
-            const sliceCount = Math.floor(5 + intensity * 15);
-            const imageData = effectCtx.getImageData(0, 0, w, h);
-
-            for (let i = 0; i < sliceCount; i++) {
-                const y = Math.floor(Math.random() * h);
-                const sliceHeight = Math.floor(Math.random() * 20 * intensity) + 1;
-                const offset = Math.floor((Math.random() - 0.5) * 30 * intensity);
-
-                const sliceData = effectCtx.getImageData(0, y, w, sliceHeight);
-                effectCtx.putImageData(sliceData, offset, y);
-            }
-
-            // RGB 分离故障
-            const finalData = effectCtx.getImageData(0, 0, w, h);
-            const rgbOffset = Math.floor(5 * intensity);
-
-            for (let y = 0; y < h; y++) {
-                if (Math.random() < 0.1 * intensity) {
-                    for (let x = 0; x < w; x++) {
-                        const i = (y * w + x) * 4;
-                        const ri = (y * w + Math.min(w - 1, x + rgbOffset)) * 4;
-                        const bi = (y * w + Math.max(0, x - rgbOffset)) * 4;
-
-                        finalData.data[i] = imageData.data[ri];
-                        finalData.data[i + 2] = imageData.data[bi + 2];
-                    }
-                }
-            }
-
-            effectCtx.putImageData(finalData, 0, 0);
-
-            // 添加扫描线
-            effectCtx.fillStyle = 'rgba(0, 0, 0, 0.1)';
-            for (let y = 0; y < h; y += 4) {
-                effectCtx.fillRect(0, y, w, 2);
-            }
+        // === 特效函数 ===
+        const effectFunctions = {
+            grayscale: () => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const g = d.data[i] * 0.299 + d.data[i+1] * 0.587 + d.data[i+2] * 0.114; d.data[i] = d.data[i+1] = d.data[i+2] = g; } effectCtx.putImageData(d, 0, 0); },
+            sepia: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const r = d.data[i], g = d.data[i+1], b = d.data[i+2]; d.data[i] = Math.min(255, r * (1 - 0.607 * int) + g * 0.769 * int + b * 0.189 * int); d.data[i+1] = Math.min(255, r * 0.349 * int + g * (1 - 0.314 * int) + b * 0.168 * int); d.data[i+2] = Math.min(255, r * 0.272 * int + g * 0.534 * int + b * (1 - 0.869 * int)); } effectCtx.putImageData(d, 0, 0); },
+            invert: () => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = 255 - d.data[i]; d.data[i+1] = 255 - d.data[i+1]; d.data[i+2] = 255 - d.data[i+2]; } effectCtx.putImageData(d, 0, 0); },
+            brightness: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), a = int * 60; for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.min(255, d.data[i] + a); d.data[i+1] = Math.min(255, d.data[i+1] + a); d.data[i+2] = Math.min(255, d.data[i+2] + a); } effectCtx.putImageData(d, 0, 0); },
+            darkness: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), a = int * 60; for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.max(0, d.data[i] - a); d.data[i+1] = Math.max(0, d.data[i+1] - a); d.data[i+2] = Math.max(0, d.data[i+2] - a); } effectCtx.putImageData(d, 0, 0); },
+            contrast: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), f = (259 * (int * 128 + 255)) / (255 * (259 - int * 128)); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.min(255, Math.max(0, f * (d.data[i] - 128) + 128)); d.data[i+1] = Math.min(255, Math.max(0, f * (d.data[i+1] - 128) + 128)); d.data[i+2] = Math.min(255, Math.max(0, f * (d.data[i+2] - 128) + 128)); } effectCtx.putImageData(d, 0, 0); },
+            saturate: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const g = 0.2989 * d.data[i] + 0.587 * d.data[i+1] + 0.114 * d.data[i+2]; d.data[i] = Math.min(255, g + int * 2 * (d.data[i] - g)); d.data[i+1] = Math.min(255, g + int * 2 * (d.data[i+1] - g)); d.data[i+2] = Math.min(255, g + int * 2 * (d.data[i+2] - g)); } effectCtx.putImageData(d, 0, 0); },
+            desaturate: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const g = 0.2989 * d.data[i] + 0.587 * d.data[i+1] + 0.114 * d.data[i+2]; d.data[i] += int * (g - d.data[i]); d.data[i+1] += int * (g - d.data[i+1]); d.data[i+2] += int * (g - d.data[i+2]); } effectCtx.putImageData(d, 0, 0); },
+            hueRotate: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), angle = int * Math.PI, cos = Math.cos(angle), sin = Math.sin(angle); for (let i = 0; i < d.data.length; i += 4) { const r = d.data[i], g = d.data[i+1], b = d.data[i+2]; d.data[i] = Math.min(255, Math.max(0, r * (0.213 + cos * 0.787 - sin * 0.213) + g * (0.715 - cos * 0.715 - sin * 0.715) + b * (0.072 - cos * 0.072 + sin * 0.928))); d.data[i+1] = Math.min(255, Math.max(0, r * (0.213 - cos * 0.213 + sin * 0.143) + g * (0.715 + cos * 0.285 + sin * 0.140) + b * (0.072 - cos * 0.072 - sin * 0.283))); d.data[i+2] = Math.min(255, Math.max(0, r * (0.213 - cos * 0.213 - sin * 0.787) + g * (0.715 - cos * 0.715 + sin * 0.715) + b * (0.072 + cos * 0.928 + sin * 0.072))); } effectCtx.putImageData(d, 0, 0); },
+            warm: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.min(255, d.data[i] + int * 30); d.data[i+1] = Math.min(255, d.data[i+1] + int * 10); d.data[i+2] = Math.max(0, d.data[i+2] - int * 20); } effectCtx.putImageData(d, 0, 0); },
+            cool: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.max(0, d.data[i] - int * 20); d.data[i+1] = Math.min(255, d.data[i+1] + int * 5); d.data[i+2] = Math.min(255, d.data[i+2] + int * 30); } effectCtx.putImageData(d, 0, 0); },
+            vintage: (int) => { effectFunctions.sepia(int * 0.5); effectFunctions.contrast(int * 0.3); effectFunctions.vignette(int * 0.5); },
+            polaroid: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.min(255, d.data[i] * (1 + int * 0.1)); d.data[i+1] = Math.min(255, d.data[i+1] * (1 + int * 0.05)); d.data[i+2] = Math.min(255, d.data[i+2] * (1 - int * 0.1) + int * 20); } effectCtx.putImageData(d, 0, 0); effectFunctions.vignette(int * 0.3); },
+            blackGold: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const g = d.data[i] * 0.299 + d.data[i+1] * 0.587 + d.data[i+2] * 0.114; if (g > 128) { d.data[i] = Math.min(255, 255 * int); d.data[i+1] = Math.min(255, 215 * int); d.data[i+2] = 0; } else { d.data[i] = d.data[i+1] = d.data[i+2] = g * (1 - int * 0.5); } } effectCtx.putImageData(d, 0, 0); },
+            cyberpunk: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const avg = (d.data[i] + d.data[i+1] + d.data[i+2]) / 3; if (avg > 128) { d.data[i] = Math.min(255, d.data[i] + int * 50); d.data[i+1] = Math.min(255, int * 100); d.data[i+2] = Math.min(255, d.data[i+2] + int * 80); } else { d.data[i] = Math.min(255, int * 80); d.data[i+1] = Math.min(255, d.data[i+1] * int); d.data[i+2] = Math.min(255, d.data[i+2] + int * 30); } } effectCtx.putImageData(d, 0, 0); effectFunctions.chromatic(int * 0.3); },
+            blur: (int) => { const r = Math.floor(int * 10) + 1; effectCtx.filter = `blur(${r}px)`; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.filter = 'none'; },
+            motionBlur: (int) => { const w = effectCanvas.width, h = effectCanvas.height, a = Math.floor(int * 20); effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < a; i++) { effectCtx.globalAlpha = 1 / a; effectCtx.drawImage(originalCanvas, i - a/2, 0); } effectCtx.globalAlpha = 1; },
+            radialBlur: (int) => { const w = effectCanvas.width, h = effectCanvas.height, s = Math.floor(int * 10) + 3; effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < s; i++) { const scale = 1 + (i / s) * int * 0.1; effectCtx.globalAlpha = 1 / s; effectCtx.save(); effectCtx.translate(w/2, h/2); effectCtx.scale(scale, scale); effectCtx.translate(-w/2, -h/2); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); } effectCtx.globalAlpha = 1; },
+            zoomBlur: (int) => { const w = effectCanvas.width, h = effectCanvas.height, s = Math.floor(int * 15) + 5; effectCtx.clearRect(0, 0, w, h); for (let i = s; i >= 0; i--) { const scale = 1 - (i / s) * int * 0.3; effectCtx.globalAlpha = 1 / s; effectCtx.save(); effectCtx.translate(w/2, h/2); effectCtx.scale(scale, scale); effectCtx.translate(-w/2, -h/2); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); } effectCtx.globalAlpha = 1; },
+            tiltShift: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.filter = `blur(${int * 8}px)`; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.filter = 'none'; const gr = effectCtx.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.3, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); effectCtx.globalCompositeOperation = 'destination-in'; effectCtx.fillStyle = gr; effectCtx.fillRect(0, 0, w, h); effectCtx.globalCompositeOperation = 'destination-over'; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalCompositeOperation = 'source-over'; effectFunctions.saturate(int * 0.5); },
+            bokeh: (int) => { effectFunctions.radialBlur(int * 0.5); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { if (d.data[i] > 200 || d.data[i+1] > 200 || d.data[i+2] > 200) { d.data[i] = Math.min(255, d.data[i] + int * 30); d.data[i+1] = Math.min(255, d.data[i+1] + int * 30); d.data[i+2] = Math.min(255, d.data[i+2] + int * 30); } } effectCtx.putImageData(d, 0, 0); },
+            softFocus: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.filter = `blur(${int * 3}px)`; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.filter = 'none'; effectCtx.globalAlpha = 0.5; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalAlpha = 1; },
+            spinBlur: (int) => { const w = effectCanvas.width, h = effectCanvas.height, s = Math.floor(int * 20) + 5; effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < s; i++) { const angle = (i / s) * int * 0.2 - int * 0.1; effectCtx.globalAlpha = 1 / s; effectCtx.save(); effectCtx.translate(w/2, h/2); effectCtx.rotate(angle); effectCtx.translate(-w/2, -h/2); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); } effectCtx.globalAlpha = 1; },
+            surfaceBlur: (int) => { effectFunctions.blur(int * 0.5); effectCtx.globalAlpha = 0.7; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalAlpha = 1; },
+            lensBlur: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.filter = `blur(${int * 5}px)`; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.filter = 'none'; const gr = effectCtx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h)/2); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); effectCtx.globalCompositeOperation = 'destination-in'; effectCtx.fillStyle = gr; effectCtx.fillRect(0, 0, w, h); effectCtx.globalCompositeOperation = 'destination-over'; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalCompositeOperation = 'source-over'; },
+            swirl: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2, tw = int * 4; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy); let sx = x, sy = y; if (dist < r) { const p = (r - dist) / r, th = p * p * tw; sx = Math.floor(dx * Math.cos(th) - dy * Math.sin(th) + cx); sy = Math.floor(dx * Math.sin(th) + dy * Math.cos(th) + cy); } sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            ripple: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, wl = 30 / int, amp = 15 * int; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy), wave = Math.sin(dist / wl) * amp, angle = Math.atan2(dy, dx); let sx = Math.floor(x + Math.cos(angle) * wave), sy = Math.floor(y + Math.sin(angle) * wave); sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            wave: (int, p2) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), amp = int * 20, freq = p2 * 0.1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const ox = Math.sin(y * freq) * amp, oy = Math.cos(x * freq) * amp * 0.5; let sx = Math.floor(x + ox), sy = Math.floor(y + oy); sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            fisheye: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x - cx) / r, dy = (y - cy) / r, dist = Math.sqrt(dx * dx + dy * dy); let sx = x, sy = y; if (dist < 1) { const nr = dist * (1 + int * dist * dist), th = Math.atan2(dy, dx); sx = Math.floor(cx + nr * r * Math.cos(th)); sy = Math.floor(cy + nr * r * Math.sin(th)); } sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            bulge: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy); let sx = x, sy = y; if (dist < r) { const p = 1 - ((r - dist) / r) * int; sx = Math.floor(cx + dx * p); sy = Math.floor(cy + dy * p); } sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            pinch: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy); let sx = x, sy = y; if (dist < r) { const p = Math.pow((r - dist) / r, int); sx = Math.floor(cx + dx / (1 + p * int)); sy = Math.floor(cy + dy / (1 + p * int)); } sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            spherize: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x - cx) / r, dy = (y - cy) / r, d2 = dx * dx + dy * dy; let sx = x, sy = y; if (d2 < 1) { const z = Math.sqrt(1 - d2), f = (1 - int) + int * z; sx = Math.floor(cx + dx * r / f); sy = Math.floor(cy + dy * r / f); } sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            zigzag: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, amp = int * 15, ridges = 5 + int * 10; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy), angle = Math.atan2(dy, dx), wave = Math.sin(dist / ridges) * amp; let sx = Math.floor(x + Math.cos(angle) * wave), sy = Math.floor(y + Math.sin(angle) * wave); sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            twist: (int) => { effectFunctions.swirl(int * 0.5); },
+            squeeze: (int) => { const w = effectCanvas.width, h = effectCanvas.height, sq = 1 - int * 0.5; effectCtx.clearRect(0, 0, w, h); effectCtx.save(); effectCtx.translate(w/2, 0); effectCtx.scale(sq, 1); effectCtx.translate(-w/2, 0); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); },
+            stretch: (int) => { const w = effectCanvas.width, h = effectCanvas.height, st = 1 + int * 0.5; effectCtx.clearRect(0, 0, w, h); effectCtx.save(); effectCtx.translate(w/2, 0); effectCtx.scale(st, 1); effectCtx.translate(-w/2, 0); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); },
+            shear: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.clearRect(0, 0, w, h); effectCtx.save(); effectCtx.transform(1, 0, int * 0.5, 1, 0, 0); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); },
+            polar: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const nx = (x / w - 0.5) * 2, ny = (y / h - 0.5) * 2, angle = Math.atan2(ny, nx), radius = Math.sqrt(nx * nx + ny * ny); let sx = Math.floor(((angle / Math.PI + 1) / 2) * w * int + x * (1 - int)), sy = Math.floor(radius * h * 0.5 * int + y * (1 - int)); sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            explosion: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, maxDist = Math.sqrt(cx * cx + cy * cy); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy), f = 1 + (dist / maxDist) * int; let sx = Math.floor(cx + dx / f), sy = Math.floor(cy + dy / f); sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = 255 - (dist / maxDist) * int * 100; } effectCtx.putImageData(out, 0, 0); },
+            blackHole: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, r = Math.min(w, h) / 4; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy); let sx = x, sy = y; if (dist > r * 0.1) { const pull = Math.pow(r / dist, int * 2); sx = Math.floor(cx + dx * (1 - pull * 0.5)); sy = Math.floor(cy + dy * (1 - pull * 0.5)); } sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; if (dist < r * int * 0.3) { out.data[di] = out.data[di + 1] = out.data[di + 2] = 0; out.data[di + 3] = 255; } else { out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } } effectCtx.putImageData(out, 0, 0); },
+            kaleidoscope: (int) => { const w = effectCanvas.width, h = effectCanvas.height, segs = Math.floor(6 + int * 10); effectCtx.clearRect(0, 0, w, h); const cx = w / 2, cy = h / 2, r = Math.max(w, h); for (let i = 0; i < segs; i++) { effectCtx.save(); effectCtx.translate(cx, cy); effectCtx.rotate((i * 2 * Math.PI) / segs); if (i % 2 === 1) effectCtx.scale(-1, 1); effectCtx.beginPath(); effectCtx.moveTo(0, 0); effectCtx.arc(0, 0, r, 0, Math.PI / (segs / 2)); effectCtx.closePath(); effectCtx.clip(); effectCtx.drawImage(originalCanvas, -cx, -cy); effectCtx.restore(); } },
+            mirror: () => { const w = effectCanvas.width, h = effectCanvas.height, hw = w / 2, hh = h / 2; effectCtx.clearRect(0, 0, w, h); effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh); effectCtx.save(); effectCtx.translate(w, 0); effectCtx.scale(-1, 1); effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh); effectCtx.restore(); effectCtx.save(); effectCtx.translate(0, h); effectCtx.scale(1, -1); effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh); effectCtx.restore(); effectCtx.save(); effectCtx.translate(w, h); effectCtx.scale(-1, -1); effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh); effectCtx.restore(); },
+            mirror3: () => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < 3; i++) { effectCtx.save(); effectCtx.translate(w/2, h/2); effectCtx.rotate((i * 2 * Math.PI) / 3); if (i % 2 === 1) effectCtx.scale(-1, 1); effectCtx.beginPath(); effectCtx.moveTo(0, 0); effectCtx.lineTo(w, -h); effectCtx.lineTo(w, h); effectCtx.closePath(); effectCtx.clip(); effectCtx.translate(-w/2, -h/2); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); } },
+            tiles: (int) => { const w = effectCanvas.width, h = effectCanvas.height, t = Math.floor(2 + int * 4), tw = w / t, th = h / t; effectCtx.clearRect(0, 0, w, h); for (let ty = 0; ty < t; ty++) for (let tx = 0; tx < t; tx++) effectCtx.drawImage(originalCanvas, tx * tw, ty * th, tw, th); },
+            hexTiles: (int) => { const w = effectCanvas.width, h = effectCanvas.height, size = Math.max(20, 80 - int * 30), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#000'; effectCtx.fillRect(0, 0, w, h); for (let y = 0; y < h + size; y += size * 1.5) for (let x = 0; x < w + size; x += size * Math.sqrt(3)) { const ox = (Math.floor(y / (size * 1.5)) % 2) * size * Math.sqrt(3) / 2, cx = x + ox, cy = y, sx = Math.min(w - 1, Math.max(0, Math.floor(cx))), sy = Math.min(h - 1, Math.max(0, Math.floor(cy))), i = (sy * w + sx) * 4; effectCtx.fillStyle = `rgb(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]})`; effectCtx.beginPath(); for (let a = 0; a < 6; a++) { const angle = (a * Math.PI) / 3, px = cx + size * 0.5 * Math.cos(angle), py = cy + size * 0.5 * Math.sin(angle); if (a === 0) effectCtx.moveTo(px, py); else effectCtx.lineTo(px, py); } effectCtx.closePath(); effectCtx.fill(); } },
+            triangulate: (int) => { const w = effectCanvas.width, h = effectCanvas.height, pc = Math.floor(100 + int * 400), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); const pts = [[0, 0], [w, 0], [0, h], [w, h], [w/2, 0], [w/2, h], [0, h/2], [w, h/2]]; for (let i = 0; i < pc; i++) pts.push([Math.random() * w, Math.random() * h]); const gs = 40; for (let gy = 0; gy < h; gy += gs) for (let gx = 0; gx < w; gx += gs) { const near = pts.filter(p => p[0] >= gx - gs && p[0] <= gx + gs * 2 && p[1] >= gy - gs && p[1] <= gy + gs * 2).slice(0, 6); if (near.length >= 3) for (let t = 0; t < near.length - 2; t++) { const tri = [near[0], near[t + 1], near[t + 2]], cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3, sx = Math.max(0, Math.min(w - 1, Math.floor(cx))), sy = Math.max(0, Math.min(h - 1, Math.floor(cy))), i = (sy * w + sx) * 4; effectCtx.fillStyle = `rgb(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]})`; effectCtx.beginPath(); effectCtx.moveTo(tri[0][0], tri[0][1]); effectCtx.lineTo(tri[1][0], tri[1][1]); effectCtx.lineTo(tri[2][0], tri[2][1]); effectCtx.closePath(); effectCtx.fill(); } } },
+            voronoi: (int) => { const w = effectCanvas.width, h = effectCanvas.height, cc = Math.floor(50 + int * 150), imgData = originalCtx.getImageData(0, 0, w, h), pts = []; for (let i = 0; i < cc; i++) pts.push({ x: Math.random() * w, y: Math.random() * h }); const out = effectCtx.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let minD = Infinity, closest = pts[0]; for (const p of pts) { const d = (x - p.x) ** 2 + (y - p.y) ** 2; if (d < minD) { minD = d; closest = p; } } const sx = Math.floor(closest.x), sy = Math.floor(closest.y), si = (Math.min(h-1, Math.max(0, sy)) * w + Math.min(w-1, Math.max(0, sx))) * 4, di = (y * w + x) * 4; out.data[di] = imgData.data[si]; out.data[di + 1] = imgData.data[si + 1]; out.data[di + 2] = imgData.data[si + 2]; out.data[di + 3] = 255; } effectCtx.putImageData(out, 0, 0); },
+            circlepack: (int) => { const w = effectCanvas.width, h = effectCanvas.height, count = Math.floor(100 + int * 300), imgData = originalCtx.getImageData(0, 0, w, h), circles = []; effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#000'; effectCtx.fillRect(0, 0, w, h); for (let n = 0; n < count; n++) { const x = Math.random() * w, y = Math.random() * h; let r = Math.random() * 20 + 5; for (const c of circles) { const d = Math.sqrt((x - c.x) ** 2 + (y - c.y) ** 2); r = Math.min(r, d - c.r - 1); } if (r > 2) { circles.push({ x, y, r }); const sx = Math.floor(x), sy = Math.floor(y), i = (Math.min(h-1, sy) * w + Math.min(w-1, sx)) * 4; effectCtx.fillStyle = `rgb(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]})`; effectCtx.beginPath(); effectCtx.arc(x, y, r, 0, Math.PI * 2); effectCtx.fill(); } } },
+            spiral: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h), cx = w / 2, cy = h / 2, ss = int * 0.01; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy), angle = Math.atan2(dy, dx) + dist * ss; let sx = Math.floor(cx + dist * Math.cos(angle)), sy = Math.floor(cy + dist * Math.sin(angle)); sx = Math.max(0, Math.min(w - 1, sx)); sy = Math.max(0, Math.min(h - 1, sy)); const si = (sy * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = src.data[si + 3]; } effectCtx.putImageData(out, 0, 0); },
+            slices: (int) => { const w = effectCanvas.width, h = effectCanvas.height, sl = Math.floor(6 + int * 12), cx = w / 2, cy = h / 2; effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < sl; i++) { const sa = (i / sl) * Math.PI * 2, ea = ((i + 1) / sl) * Math.PI * 2; effectCtx.save(); effectCtx.beginPath(); effectCtx.moveTo(cx, cy); effectCtx.arc(cx, cy, Math.max(w, h), sa, ea); effectCtx.closePath(); effectCtx.clip(); const off = (i % 2 === 0 ? 1 : -1) * int * 10; effectCtx.drawImage(originalCanvas, off, 0); effectCtx.restore(); } },
+            offset: (int) => { const w = effectCanvas.width, h = effectCanvas.height, st = Math.floor(10 + int * 20), sh = h / st; effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < st; i++) { const off = (i % 2 === 0 ? 1 : -1) * int * 30; effectCtx.drawImage(originalCanvas, 0, i * sh, w, sh, off, i * sh, w, sh); } },
+            weave: (int) => { const w = effectCanvas.width, h = effectCanvas.height, size = Math.max(10, 50 - int * 20); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#000'; effectCtx.fillRect(0, 0, w, h); for (let y = 0; y < h; y += size) for (let x = 0; x < w; x += size) { if (((x / size) + (y / size)) % 2 === 0) effectCtx.drawImage(originalCanvas, x, y, size, size, x, y, size, size); } effectCtx.globalAlpha = 0.7; for (let y = 0; y < h; y += size) for (let x = 0; x < w; x += size) { if (((x / size) + (y / size)) % 2 === 1) effectCtx.drawImage(originalCanvas, x, y, size, size, x, y, size, size); } effectCtx.globalAlpha = 1; },
+            blinds: (int) => { const w = effectCanvas.width, h = effectCanvas.height, bl = Math.floor(10 + int * 20), bh = h / bl; effectCtx.clearRect(0, 0, w, h); for (let i = 0; i < bl; i++) { const oa = 1 - int * 0.5; effectCtx.drawImage(originalCanvas, 0, i * bh, w, bh * oa, 0, i * bh, w, bh * oa); } },
+            shatter: (int) => { const w = effectCanvas.width, h = effectCanvas.height, pieces = Math.floor(20 + int * 50); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#111'; effectCtx.fillRect(0, 0, w, h); for (let p = 0; p < pieces; p++) { const cx = Math.random() * w, cy = Math.random() * h, size = 30 + Math.random() * 60, rot = Math.random() * 0.5 - 0.25, ox = (Math.random() - 0.5) * int * 20, oy = (Math.random() - 0.5) * int * 20; effectCtx.save(); effectCtx.translate(cx + ox, cy + oy); effectCtx.rotate(rot * int); effectCtx.beginPath(); const sides = 3 + Math.floor(Math.random() * 4); for (let s = 0; s < sides; s++) { const angle = (s / sides) * Math.PI * 2, r = size * (0.5 + Math.random() * 0.5), px = Math.cos(angle) * r, py = Math.sin(angle) * r; if (s === 0) effectCtx.moveTo(px, py); else effectCtx.lineTo(px, py); } effectCtx.closePath(); effectCtx.clip(); effectCtx.drawImage(originalCanvas, -cx, -cy); effectCtx.restore(); } },
+            puzzle: (int) => { const w = effectCanvas.width, h = effectCanvas.height, cols = Math.floor(3 + int * 5), rows = Math.floor(3 + int * 5), pw = w / cols, ph = h / rows; effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#222'; effectCtx.fillRect(0, 0, w, h); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const ox = (Math.random() - 0.5) * int * 10, oy = (Math.random() - 0.5) * int * 10, rot = (Math.random() - 0.5) * int * 0.1; effectCtx.save(); effectCtx.translate(c * pw + pw/2 + ox, r * ph + ph/2 + oy); effectCtx.rotate(rot); effectCtx.beginPath(); effectCtx.rect(-pw/2 + 2, -ph/2 + 2, pw - 4, ph - 4); effectCtx.clip(); effectCtx.drawImage(originalCanvas, c * pw, r * ph, pw, ph, -pw/2, -ph/2, pw, ph); effectCtx.restore(); } },
+            pixelate: (int) => { const w = effectCanvas.width, h = effectCanvas.height, ps = Math.max(2, Math.floor(30 * int)), tc = document.createElement('canvas'), tx = tc.getContext('2d'); tc.width = Math.ceil(w / ps); tc.height = Math.ceil(h / ps); tx.drawImage(originalCanvas, 0, 0, tc.width, tc.height); effectCtx.imageSmoothingEnabled = false; effectCtx.drawImage(tc, 0, 0, w, h); effectCtx.imageSmoothingEnabled = true; },
+            mosaic: (int) => { const w = effectCanvas.width, h = effectCanvas.height, ts = Math.max(8, 50 - int * 20), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); for (let y = 0; y < h; y += ts) for (let x = 0; x < w; x += ts) { const sx = Math.min(w - 1, x + ts/2), sy = Math.min(h - 1, y + ts/2), i = (Math.floor(sy) * w + Math.floor(sx)) * 4; effectCtx.fillStyle = `rgba(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]}, 0.9)`; effectCtx.save(); effectCtx.translate(x + ts/2, y + ts/2); effectCtx.rotate((Math.random() - 0.5) * int * 0.3); effectCtx.beginPath(); const sides = 4 + Math.floor(Math.random() * 3); for (let s = 0; s < sides; s++) { const angle = (s / sides) * Math.PI * 2, r = ts/2 * (0.8 + Math.random() * 0.4); if (s === 0) effectCtx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r); else effectCtx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r); } effectCtx.closePath(); effectCtx.fill(); effectCtx.strokeStyle = 'rgba(255,255,255,0.2)'; effectCtx.stroke(); effectCtx.restore(); } },
+            halftone: (int) => { const w = effectCanvas.width, h = effectCanvas.height, ds = Math.max(3, 15 - int * 5), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#fff'; effectCtx.fillRect(0, 0, w, h); for (let y = 0; y < h; y += ds) for (let x = 0; x < w; x += ds) { const i = (Math.floor(y) * w + Math.floor(x)) * 4, br = (imgData.data[i] + imgData.data[i+1] + imgData.data[i+2]) / 3, r = (1 - br / 255) * ds / 2 * int; effectCtx.fillStyle = '#000'; effectCtx.beginPath(); effectCtx.arc(x + ds/2, y + ds/2, r, 0, Math.PI * 2); effectCtx.fill(); } },
+            dots: (int) => { const w = effectCanvas.width, h = effectCanvas.height, ds = Math.max(4, 20 - int * 8), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#000'; effectCtx.fillRect(0, 0, w, h); for (let y = 0; y < h; y += ds) for (let x = 0; x < w; x += ds) { const i = (Math.floor(y) * w + Math.floor(x)) * 4; effectCtx.fillStyle = `rgb(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]})`; effectCtx.beginPath(); effectCtx.arc(x, y, ds * 0.4, 0, Math.PI * 2); effectCtx.fill(); } },
+            crosshatch: (int) => { const w = effectCanvas.width, h = effectCanvas.height, sp = Math.max(3, 12 - int * 4), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#fff'; effectCtx.fillRect(0, 0, w, h); effectCtx.strokeStyle = '#000'; effectCtx.lineWidth = 1; for (let y = 0; y < h; y += sp) for (let x = 0; x < w; x += sp) { const i = (Math.floor(y) * w + Math.floor(x)) * 4, br = (imgData.data[i] + imgData.data[i+1] + imgData.data[i+2]) / 3 / 255; if (br < 0.75) { effectCtx.beginPath(); effectCtx.moveTo(x, y); effectCtx.lineTo(x + sp, y + sp); effectCtx.stroke(); } if (br < 0.5) { effectCtx.beginPath(); effectCtx.moveTo(x + sp, y); effectCtx.lineTo(x, y + sp); effectCtx.stroke(); } if (br < 0.25) { effectCtx.beginPath(); effectCtx.moveTo(x + sp/2, y); effectCtx.lineTo(x + sp/2, y + sp); effectCtx.stroke(); } } },
+            pointillism: (int) => { const w = effectCanvas.width, h = effectCanvas.height, dc = Math.floor(5000 + int * 15000), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#f5f5dc'; effectCtx.fillRect(0, 0, w, h); for (let d = 0; d < dc; d++) { const x = Math.random() * w, y = Math.random() * h, i = (Math.floor(y) * w + Math.floor(x)) * 4, size = 1 + Math.random() * 3; effectCtx.fillStyle = `rgba(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]}, 0.8)`; effectCtx.beginPath(); effectCtx.arc(x, y, size, 0, Math.PI * 2); effectCtx.fill(); } },
+            ascii: (int) => { const w = effectCanvas.width, h = effectCanvas.height, cs = Math.max(6, 16 - int * 5), chars = ' .:-=+*#%@', imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#000'; effectCtx.fillRect(0, 0, w, h); effectCtx.font = `${cs}px monospace`; effectCtx.fillStyle = '#0f0'; for (let y = 0; y < h; y += cs) for (let x = 0; x < w; x += cs * 0.6) { const i = (Math.floor(y) * w + Math.floor(x)) * 4, br = (imgData.data[i] + imgData.data[i+1] + imgData.data[i+2]) / 3, ci = Math.floor((br / 255) * (chars.length - 1)); effectCtx.fillText(chars[ci], x, y + cs); } },
+            ledScreen: (int) => { const w = effectCanvas.width, h = effectCanvas.height, ls = Math.max(4, 15 - int * 5), gap = 1, imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#111'; effectCtx.fillRect(0, 0, w, h); for (let y = 0; y < h; y += ls + gap) for (let x = 0; x < w; x += ls + gap) { const i = (Math.floor(y) * w + Math.floor(x)) * 4; effectCtx.fillStyle = `rgb(${imgData.data[i]}, 0, 0)`; effectCtx.fillRect(x, y, ls/3 - 1, ls); effectCtx.fillStyle = `rgb(0, ${imgData.data[i+1]}, 0)`; effectCtx.fillRect(x + ls/3, y, ls/3 - 1, ls); effectCtx.fillStyle = `rgb(0, 0, ${imgData.data[i+2]})`; effectCtx.fillRect(x + ls*2/3, y, ls/3 - 1, ls); } },
+            diamond: (int) => { const w = effectCanvas.width, h = effectCanvas.height, size = Math.max(6, 30 - int * 12), imgData = originalCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#000'; effectCtx.fillRect(0, 0, w, h); for (let y = 0; y < h; y += size) for (let x = 0; x < w; x += size) { const off = ((y / size) % 2) * size / 2, i = (Math.floor(y) * w + Math.floor(x)) * 4; effectCtx.fillStyle = `rgb(${imgData.data[i]}, ${imgData.data[i+1]}, ${imgData.data[i+2]})`; effectCtx.save(); effectCtx.translate(x + off + size/2, y + size/2); effectCtx.rotate(Math.PI / 4); effectCtx.fillRect(-size/3, -size/3, size*2/3, size*2/3); effectCtx.restore(); } },
+            scanlines: (int) => { effectCtx.drawImage(originalCanvas, 0, 0); const w = effectCanvas.width, h = effectCanvas.height; effectCtx.fillStyle = 'rgba(0, 0, 0, 0.3)'; for (let y = 0; y < h; y += 3) effectCtx.fillRect(0, y, w, 1); effectFunctions.contrast(int * 0.3); },
+            oilPaint: (int) => { const w = effectCanvas.width, h = effectCanvas.height, r = Math.floor(2 + int * 3), lvls = Math.floor(10 + int * 10), src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const ic = new Array(lvls).fill(0), avgR = new Array(lvls).fill(0), avgG = new Array(lvls).fill(0), avgB = new Array(lvls).fill(0); for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const nx = Math.min(w - 1, Math.max(0, x + dx)), ny = Math.min(h - 1, Math.max(0, y + dy)), i = (ny * w + nx) * 4, cr = src.data[i], cg = src.data[i + 1], cb = src.data[i + 2], ci = Math.floor((cr + cg + cb) / 3 * lvls / 256); ic[ci]++; avgR[ci] += cr; avgG[ci] += cg; avgB[ci] += cb; } let mc = 0, mi = 0; for (let i = 0; i < lvls; i++) if (ic[i] > mc) { mc = ic[i]; mi = i; } const di = (y * w + x) * 4; out.data[di] = avgR[mi] / mc; out.data[di + 1] = avgG[mi] / mc; out.data[di + 2] = avgB[mi] / mc; out.data[di + 3] = 255; } effectCtx.putImageData(out, 0, 0); },
+            watercolor: (int) => { effectFunctions.blur(int * 0.3); effectFunctions.saturate(int * 0.5); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - 0.5) * 20 * int; d.data[i] = Math.min(255, Math.max(0, d.data[i] + n)); d.data[i+1] = Math.min(255, Math.max(0, d.data[i+1] + n)); d.data[i+2] = Math.min(255, Math.max(0, d.data[i+2] + n)); } effectCtx.putImageData(d, 0, 0); },
+            sketch: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = (y * w + x) * 4, iL = (y * w + x - 1) * 4, iR = (y * w + x + 1) * 4, iT = ((y - 1) * w + x) * 4, iB = ((y + 1) * w + x) * 4; const gL = (src.data[iL] + src.data[iL+1] + src.data[iL+2]) / 3, gR = (src.data[iR] + src.data[iR+1] + src.data[iR+2]) / 3, gT = (src.data[iT] + src.data[iT+1] + src.data[iT+2]) / 3, gB = (src.data[iB] + src.data[iB+1] + src.data[iB+2]) / 3; const edge = Math.abs(gL - gR) + Math.abs(gT - gB), val = 255 - Math.min(255, edge * int * 2); out.data[i] = out.data[i+1] = out.data[i+2] = val; out.data[i+3] = 255; } effectCtx.putImageData(out, 0, 0); },
+            colorSketch: (int) => { effectFunctions.sketch(int); const sk = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), orig = originalCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < sk.data.length; i += 4) { const sv = sk.data[i] / 255; sk.data[i] = orig.data[i] * sv; sk.data[i+1] = orig.data[i+1] * sv; sk.data[i+2] = orig.data[i+2] * sv; } effectCtx.putImageData(sk, 0, 0); },
+            inkWash: (int) => { effectFunctions.grayscale(); effectFunctions.contrast(int * 0.5); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const v = d.data[i]; if (v > 200) d.data[i] = d.data[i+1] = d.data[i+2] = 255; else if (v > 100) d.data[i] = d.data[i+1] = d.data[i+2] = v + (255 - v) * 0.3; } effectCtx.putImageData(d, 0, 0); },
+            comic: (int) => { effectFunctions.posterize(int); const w = effectCanvas.width, h = effectCanvas.height, pd = effectCtx.getImageData(0, 0, w, h), src = originalCtx.getImageData(0, 0, w, h); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = (y * w + x) * 4, iL = (y * w + x - 1) * 4, iR = (y * w + x + 1) * 4, iT = ((y - 1) * w + x) * 4, iB = ((y + 1) * w + x) * 4; const gL = (src.data[iL] + src.data[iL+1] + src.data[iL+2]) / 3, gR = (src.data[iR] + src.data[iR+1] + src.data[iR+2]) / 3, gT = (src.data[iT] + src.data[iT+1] + src.data[iT+2]) / 3, gB = (src.data[iB] + src.data[iB+1] + src.data[iB+2]) / 3; if (Math.abs(gL - gR) + Math.abs(gT - gB) > 30 * int) pd.data[i] = pd.data[i+1] = pd.data[i+2] = 0; } effectCtx.putImageData(pd, 0, 0); },
+            posterize: (int) => { const lvls = Math.max(2, Math.floor(8 - int * 5)), d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.floor(d.data[i] / 256 * lvls) * (256 / lvls); d.data[i+1] = Math.floor(d.data[i+1] / 256 * lvls) * (256 / lvls); d.data[i+2] = Math.floor(d.data[i+2] / 256 * lvls) * (256 / lvls); } effectCtx.putImageData(d, 0, 0); },
+            threshold: (int) => { const th = int * 128 + 64, d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const g = d.data[i] * 0.299 + d.data[i+1] * 0.587 + d.data[i+2] * 0.114, v = g > th ? 255 : 0; d.data[i] = d.data[i+1] = d.data[i+2] = v; } effectCtx.putImageData(d, 0, 0); },
+            solarize: (int) => { const th = 128, d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { if (d.data[i] > th) d.data[i] = 255 - d.data[i]; if (d.data[i+1] > th) d.data[i+1] = 255 - d.data[i+1]; if (d.data[i+2] > th) d.data[i+2] = 255 - d.data[i+2]; } effectCtx.putImageData(d, 0, 0); effectFunctions.saturate(int); },
+            neon: (int) => { effectFunctions.sketch(int); effectFunctions.invert(); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const br = d.data[i]; if (br > 50) { d.data[i] = Math.min(255, br + int * 100); d.data[i+1] = Math.min(255, int * 200); d.data[i+2] = Math.min(255, br + int * 150); } else d.data[i] = d.data[i+1] = d.data[i+2] = 0; } effectCtx.putImageData(d, 0, 0); },
+            emboss: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = (y * w + x) * 4, iTL = ((y - 1) * w + x - 1) * 4, iBR = ((y + 1) * w + x + 1) * 4; for (let c = 0; c < 3; c++) { const v = 128 + (src.data[iBR + c] - src.data[iTL + c]) * int * 2; out.data[i + c] = Math.min(255, Math.max(0, v)); } out.data[i + 3] = 255; } effectCtx.putImageData(out, 0, 0); },
+            relief: (int) => { effectFunctions.emboss(int); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const avg = (d.data[i] + d.data[i+1] + d.data[i+2]) / 3; d.data[i] = d.data[i+1] = d.data[i+2] = avg; } effectCtx.putImageData(d, 0, 0); },
+            woodcut: (int) => { effectFunctions.grayscale(); effectFunctions.contrast(int); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), lvls = 3; for (let i = 0; i < d.data.length; i += 4) { const v = Math.floor(d.data[i] / 256 * lvls) * (256 / (lvls - 1)); d.data[i] = d.data[i+1] = d.data[i+2] = v; } effectCtx.putImageData(d, 0, 0); },
+            stainedGlass: (int) => { effectFunctions.voronoi(int); const w = effectCanvas.width, h = effectCanvas.height; effectCtx.strokeStyle = '#222'; effectCtx.lineWidth = 2; for (let y = 0; y < h; y += 30) { effectCtx.beginPath(); effectCtx.moveTo(0, y + Math.random() * 10); effectCtx.lineTo(w, y + Math.random() * 10); effectCtx.stroke(); } effectFunctions.saturate(int * 0.5); },
+            popup: (int) => { const w = effectCanvas.width, h = effectCanvas.height, layers = Math.floor(3 + int * 4); effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#ddd'; effectCtx.fillRect(0, 0, w, h); for (let l = layers; l >= 0; l--) { const off = l * 5 * int; effectCtx.save(); effectCtx.shadowColor = 'rgba(0, 0, 0, 0.3)'; effectCtx.shadowBlur = 10; effectCtx.shadowOffsetX = off; effectCtx.shadowOffsetY = off; const cs = w * (1 - l * 0.1); effectCtx.beginPath(); effectCtx.rect((w - cs) / 2, (h - cs * h / w) / 2, cs, cs * h / w); effectCtx.clip(); effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.restore(); } },
+            glow: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.filter = `blur(${int * 10}px)`; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.filter = 'none'; effectCtx.globalCompositeOperation = 'screen'; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalCompositeOperation = 'source-over'; },
+            bloom: (int) => { const w = effectCanvas.width, h = effectCanvas.height, imgData = originalCtx.getImageData(0, 0, w, h), bd = effectCtx.createImageData(w, h); for (let i = 0; i < imgData.data.length; i += 4) { const br = (imgData.data[i] + imgData.data[i+1] + imgData.data[i+2]) / 3; if (br > 180) { bd.data[i] = imgData.data[i]; bd.data[i+1] = imgData.data[i+1]; bd.data[i+2] = imgData.data[i+2]; bd.data[i+3] = 255; } } effectCtx.putImageData(bd, 0, 0); effectCtx.filter = `blur(${int * 15}px)`; effectCtx.drawImage(effectCanvas, 0, 0); effectCtx.filter = 'none'; effectCtx.globalCompositeOperation = 'screen'; effectCtx.globalAlpha = int; effectCtx.drawImage(effectCanvas, 0, 0); effectCtx.globalCompositeOperation = 'destination-over'; effectCtx.globalAlpha = 1; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalCompositeOperation = 'source-over'; },
+            vignette: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const gr = effectCtx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h) * 0.7); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${int * 0.8})`); effectCtx.fillStyle = gr; effectCtx.fillRect(0, 0, w, h); },
+            spotlight: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const gr = effectCtx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h) * 0.5); gr.addColorStop(0, 'rgba(255,255,200,0.3)'); gr.addColorStop(0.3, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${int * 0.9})`); effectCtx.fillStyle = gr; effectCtx.fillRect(0, 0, w, h); },
+            godrays: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const rc = 12, cx = w * 0.3, cy = -h * 0.2; effectCtx.globalCompositeOperation = 'screen'; for (let i = 0; i < rc; i++) { const angle = (i / rc) * Math.PI * 0.5 + 0.2, gr = effectCtx.createLinearGradient(cx, cy, cx + Math.cos(angle) * w * 2, cy + Math.sin(angle) * h * 2); gr.addColorStop(0, `rgba(255, 255, 200, ${int * 0.3})`); gr.addColorStop(1, 'rgba(255, 255, 200, 0)'); effectCtx.fillStyle = gr; effectCtx.beginPath(); effectCtx.moveTo(cx, cy); effectCtx.lineTo(cx + Math.cos(angle - 0.05) * w * 3, cy + Math.sin(angle - 0.05) * h * 3); effectCtx.lineTo(cx + Math.cos(angle + 0.05) * w * 3, cy + Math.sin(angle + 0.05) * h * 3); effectCtx.fill(); } effectCtx.globalCompositeOperation = 'source-over'; },
+            rainbow: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const gr = effectCtx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, `rgba(255, 0, 0, ${int * 0.3})`); gr.addColorStop(0.17, `rgba(255, 127, 0, ${int * 0.3})`); gr.addColorStop(0.33, `rgba(255, 255, 0, ${int * 0.3})`); gr.addColorStop(0.5, `rgba(0, 255, 0, ${int * 0.3})`); gr.addColorStop(0.67, `rgba(0, 0, 255, ${int * 0.3})`); gr.addColorStop(0.83, `rgba(75, 0, 130, ${int * 0.3})`); gr.addColorStop(1, `rgba(148, 0, 211, ${int * 0.3})`); effectCtx.globalCompositeOperation = 'overlay'; effectCtx.fillStyle = gr; effectCtx.fillRect(0, 0, w, h); effectCtx.globalCompositeOperation = 'source-over'; },
+            prism: (int) => { const w = effectCanvas.width, h = effectCanvas.height, off = Math.floor(15 * int); effectCtx.clearRect(0, 0, w, h); effectCtx.drawImage(originalCanvas, off, 0); const rd = effectCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.drawImage(originalCanvas, 0, 0); const gd = effectCtx.getImageData(0, 0, w, h); effectCtx.clearRect(0, 0, w, h); effectCtx.drawImage(originalCanvas, -off, 0); const bd = effectCtx.getImageData(0, 0, w, h); const out = effectCtx.createImageData(w, h); for (let i = 0; i < out.data.length; i += 4) { out.data[i] = rd.data[i]; out.data[i + 1] = gd.data[i + 1]; out.data[i + 2] = bd.data[i + 2]; out.data[i + 3] = 255; } effectCtx.putImageData(out, 0, 0); },
+            flare: (int) => { const w = effectCanvas.width, h = effectCanvas.height, fx = w * 0.7, fy = h * 0.3; effectCtx.drawImage(originalCanvas, 0, 0); const gr = effectCtx.createRadialGradient(fx, fy, 0, fx, fy, 100 * int); gr.addColorStop(0, 'rgba(255, 255, 255, 0.8)'); gr.addColorStop(0.2, 'rgba(255, 200, 100, 0.5)'); gr.addColorStop(1, 'rgba(255, 100, 50, 0)'); effectCtx.globalCompositeOperation = 'screen'; effectCtx.fillStyle = gr; effectCtx.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { const t = (i + 1) / 6, flx = fx + (w/2 - fx) * t * 2, fly = fy + (h/2 - fy) * t * 2, r = 20 + i * 10; const g2 = effectCtx.createRadialGradient(flx, fly, 0, flx, fly, r * int); g2.addColorStop(0, `rgba(100, 200, 255, ${0.3 * int})`); g2.addColorStop(1, 'rgba(100, 200, 255, 0)'); effectCtx.fillStyle = g2; effectCtx.beginPath(); effectCtx.arc(flx, fly, r * int, 0, Math.PI * 2); effectCtx.fill(); } effectCtx.globalCompositeOperation = 'source-over'; },
+            gradient: (int) => { const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height), c1 = { r: 50, g: 50, b: 150 }, c2 = { r: 255, g: 200, b: 100 }; for (let i = 0; i < d.data.length; i += 4) { const g = (d.data[i] * 0.299 + d.data[i+1] * 0.587 + d.data[i+2] * 0.114) / 255; d.data[i] = c1.r + (c2.r - c1.r) * g; d.data[i+1] = c1.g + (c2.g - c1.g) * g; d.data[i+2] = c1.b + (c2.b - c1.b) * g; } effectCtx.putImageData(d, 0, 0); },
+            xray: (int) => { effectFunctions.invert(); effectFunctions.grayscale(); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.min(255, d.data[i] * (1 - int * 0.3)); d.data[i+1] = Math.min(255, d.data[i+1] * (1 + int * 0.1)); d.data[i+2] = Math.min(255, d.data[i+2] * (1 + int * 0.3)); } effectCtx.putImageData(d, 0, 0); },
+            glitch: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const sc = Math.floor(5 + int * 20), imgData = effectCtx.getImageData(0, 0, w, h); for (let i = 0; i < sc; i++) { const y = Math.floor(Math.random() * h), sh = Math.floor(Math.random() * 30 * int) + 1, off = Math.floor((Math.random() - 0.5) * 40 * int); const sd = effectCtx.getImageData(0, y, w, Math.min(sh, h - y)); effectCtx.putImageData(sd, off, y); } const fd = effectCtx.getImageData(0, 0, w, h), ro = Math.floor(8 * int); for (let y = 0; y < h; y++) if (Math.random() < 0.15 * int) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, ri = (y * w + Math.min(w - 1, x + ro)) * 4, bi = (y * w + Math.max(0, x - ro)) * 4; fd.data[i] = imgData.data[ri]; fd.data[i + 2] = imgData.data[bi + 2]; } effectCtx.putImageData(fd, 0, 0); effectCtx.fillStyle = 'rgba(0, 0, 0, 0.1)'; for (let y = 0; y < h; y += 4) effectCtx.fillRect(0, y, w, 2); },
+            vhs: (int) => { effectFunctions.chromatic(int * 0.5); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - 0.5) * 30 * int; d.data[i] = Math.min(255, Math.max(0, d.data[i] + n)); d.data[i+1] = Math.min(255, Math.max(0, d.data[i+1] + n)); d.data[i+2] = Math.min(255, Math.max(0, d.data[i+2] + n)); } effectCtx.putImageData(d, 0, 0); const w = effectCanvas.width, h = effectCanvas.height; effectCtx.fillStyle = 'rgba(0, 0, 0, 0.15)'; for (let y = 0; y < h; y += 3) effectCtx.fillRect(0, y, w, 1); effectCtx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; for (let i = 0; i < 3 * int; i++) { const y = Math.random() * h; effectCtx.beginPath(); effectCtx.moveTo(0, y); effectCtx.lineTo(w, y); effectCtx.stroke(); } effectFunctions.vignette(int * 0.3); },
+            noise: (int) => { effectCtx.drawImage(originalCanvas, 0, 0); const d = effectCtx.getImageData(0, 0, effectCanvas.width, effectCanvas.height); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - 0.5) * 100 * int; d.data[i] = Math.min(255, Math.max(0, d.data[i] + n)); d.data[i+1] = Math.min(255, Math.max(0, d.data[i+1] + n)); d.data[i+2] = Math.min(255, Math.max(0, d.data[i+2] + n)); } effectCtx.putImageData(d, 0, 0); },
+            corrupt: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const d = effectCtx.getImageData(0, 0, w, h), blocks = Math.floor(int * 20); for (let b = 0; b < blocks; b++) { const bx = Math.floor(Math.random() * w), by = Math.floor(Math.random() * h), bw = Math.floor(Math.random() * 100), bh = Math.floor(Math.random() * 30); for (let y = by; y < Math.min(h, by + bh); y++) for (let x = bx; x < Math.min(w, bx + bw); x++) { const i = (y * w + x) * 4; d.data[i] = d.data[i+1] = d.data[i+2] = Math.random() * 255; } } effectCtx.putImageData(d, 0, 0); effectFunctions.glitch(int * 0.3); },
+            datamosh: (int) => { const w = effectCanvas.width, h = effectCanvas.height, src = originalCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h); for (let y = 0; y < h; y++) { let off = 0; if (Math.random() < int * 0.3) off = Math.floor((Math.random() - 0.5) * 50 * int); for (let x = 0; x < w; x++) { const sx = Math.max(0, Math.min(w - 1, x + off)), si = (y * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = src.data[si]; out.data[di + 1] = src.data[si + 1]; out.data[di + 2] = src.data[si + 2]; out.data[di + 3] = 255; } } effectCtx.putImageData(out, 0, 0); },
+            chromatic: (int) => { const w = effectCanvas.width, h = effectCanvas.height, off = Math.floor(10 * int); effectCtx.globalCompositeOperation = 'source-over'; effectCtx.drawImage(originalCanvas, 0, 0); effectCtx.globalCompositeOperation = 'multiply'; effectCtx.fillStyle = 'cyan'; effectCtx.fillRect(0, 0, w, h); effectCtx.globalCompositeOperation = 'screen'; effectCtx.drawImage(originalCanvas, off, off); effectCtx.globalCompositeOperation = 'multiply'; effectCtx.fillStyle = 'red'; effectCtx.fillRect(0, 0, w, h); effectCtx.globalCompositeOperation = 'lighter'; effectCtx.drawImage(originalCanvas, -off, -off); effectCtx.globalCompositeOperation = 'source-over'; },
+            interference: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const d = effectCtx.getImageData(0, 0, w, h); for (let y = 0; y < h; y++) { const wave = Math.sin(y * 0.1 * int) * 20 * int; for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; d.data[i] = Math.min(255, Math.max(0, d.data[i] + wave)); d.data[i+1] = Math.min(255, Math.max(0, d.data[i+1] - wave * 0.5)); } } effectCtx.putImageData(d, 0, 0); effectCtx.strokeStyle = `rgba(255, 255, 255, ${int * 0.5})`; effectCtx.lineWidth = 2; for (let i = 0; i < 5 * int; i++) { const y = Math.random() * h; effectCtx.beginPath(); effectCtx.moveTo(0, y); effectCtx.lineTo(w, y + Math.random() * 10); effectCtx.stroke(); } },
+            badSignal: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const imgData = effectCtx.getImageData(0, 0, w, h), out = effectCtx.createImageData(w, h); for (let y = 0; y < h; y++) { let ro = 0; if (Math.random() < int * 0.2) ro = Math.floor((Math.random() - 0.5) * 30 * int); for (let x = 0; x < w; x++) { const sx = Math.max(0, Math.min(w - 1, x + ro)), si = (y * w + sx) * 4, di = (y * w + x) * 4; out.data[di] = imgData.data[si]; out.data[di + 1] = imgData.data[si + 1]; out.data[di + 2] = imgData.data[si + 2]; out.data[di + 3] = 255; } } effectCtx.putImageData(out, 0, 0); const nd = effectCtx.getImageData(0, 0, w, h); for (let i = 0; i < nd.data.length; i += 4) if (Math.random() < int * 0.05) { const v = Math.random() * 255; nd.data[i] = nd.data[i+1] = nd.data[i+2] = v; } effectCtx.putImageData(nd, 0, 0); effectFunctions.scanlines(int * 0.5); },
+            cards: (int) => { const w = effectCanvas.width, h = effectCanvas.height, cc = Math.floor(8 + int * 15), cw = w * 0.5, ch = h * 0.5; effectCtx.clearRect(0, 0, w, h); effectCtx.fillStyle = '#1a1a2e'; effectCtx.fillRect(0, 0, w, h); for (let i = 0; i < cc; i++) { effectCtx.save(); const x = w / 2 + (Math.random() - 0.5) * w * 0.5 * int, y = h / 2 + (Math.random() - 0.5) * h * 0.5 * int, rot = (Math.random() - 0.5) * 0.6 * int, scale = 0.3 + Math.random() * 0.4; effectCtx.translate(x, y); effectCtx.rotate(rot); effectCtx.scale(scale, scale); effectCtx.shadowColor = 'rgba(0, 0, 0, 0.5)'; effectCtx.shadowBlur = 20; effectCtx.shadowOffsetX = 5; effectCtx.shadowOffsetY = 5; effectCtx.fillStyle = '#fff'; effectCtx.fillRect(-cw / 2 - 10, -ch / 2 - 10, cw + 20, ch + 20); effectCtx.drawImage(originalCanvas, -cw / 2, -ch / 2, cw, ch); effectCtx.restore(); } },
+            fracture: (int) => { const w = effectCanvas.width, h = effectCanvas.height; effectCtx.drawImage(originalCanvas, 0, 0); const cracks = Math.floor(3 + int * 7); effectCtx.strokeStyle = '#fff'; effectCtx.lineWidth = 2; effectCtx.shadowColor = 'rgba(0, 0, 0, 0.5)'; effectCtx.shadowBlur = 5; for (let c = 0; c < cracks; c++) { let x = Math.random() * w, y = Math.random() * h; effectCtx.beginPath(); effectCtx.moveTo(x, y); const segs = 5 + Math.floor(Math.random() * 10); for (let s = 0; s < segs; s++) { x += (Math.random() - 0.5) * 100 * int; y += (Math.random() - 0.3) * 80 * int; effectCtx.lineTo(x, y); } effectCtx.stroke(); } effectCtx.shadowBlur = 0; const d = effectCtx.getImageData(0, 0, w, h); for (let y = 0; y < h; y++) if (Math.random() < int * 0.1) { const off = Math.floor((Math.random() - 0.5) * 10 * int); for (let x = 0; x < w; x++) { const sx = Math.max(0, Math.min(w - 1, x + off)), si = (y * w + sx) * 4, di = (y * w + x) * 4; if (x + off >= 0 && x + off < w) { d.data[di] = d.data[si]; d.data[di + 1] = d.data[si + 1]; d.data[di + 2] = d.data[si + 2]; } } } effectCtx.putImageData(d, 0, 0); }
+        };
+
+        function randomEffect() {
+            const ri = Math.floor(Math.random() * effects.length), e = effects[ri];
+            currentEffect = e.id;
+            document.querySelectorAll('.effect-btn').forEach(b => b.classList.remove('active'));
+            const btn = document.querySelector(`[data-effect="${e.id}"]`);
+            if (btn) btn.classList.add('active');
+            effectNameDiv.textContent = e.icon + ' ' + e.name;
+            effectDescDiv.textContent = e.desc;
+            currentEffectDiv.style.display = 'block';
+            applyEffect(e.id);
         }
 
         function downloadImage() {
-            const link = document.createElement('a');
-            link.download = `effect-${currentEffect || 'image'}.png`;
+            const link = document.createElement('a'), e = effects.find(x => x.id === currentEffect);
+            link.download = `effect-${e ? e.name : 'image'}.png`;
             link.href = effectCanvas.toDataURL('image/png');
             link.click();
         }
 
         function resetImage() {
-            originalImage = null;
-            currentEffect = null;
+            originalImage = null; currentEffect = null;
             uploadSection.style.display = 'block';
             canvasSection.classList.remove('show');
             actionButtons.style.display = 'none';
-            sliderContainer.classList.remove('show');
+            controlsPanel.classList.remove('show');
+            searchBox.style.display = 'none';
+            currentEffectDiv.style.display = 'none';
             document.querySelectorAll('.effect-btn').forEach(b => b.classList.remove('active'));
-            fileInput.value = '';
+            fileInput.value = ''; searchInput.value = '';
         }
+
+        init();
     </script>
 </body>
 </html>
