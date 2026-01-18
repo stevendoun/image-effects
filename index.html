@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片特效处理器 - 10种华丽特效</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .upload-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-section:hover {
+            border-color: #48dbfb;
+            background: rgba(72, 219, 251, 0.1);
+        }
+
+        .upload-section.dragover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .effect-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .effect-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .effect-btn.active {
+            border-color: #48dbfb;
+            background: rgba(72, 219, 251, 0.2);
+        }
+
+        .effect-btn .icon {
+            font-size: 1.5rem;
+        }
+
+        .canvas-section {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .canvas-section.show {
+            display: grid;
+        }
+
+        @media (max-width: 900px) {
+            .canvas-section.show {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .canvas-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .canvas-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #48dbfb;
+        }
+
+        .canvas-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 500px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+        }
+
+        .reset-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #48dbfb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .slider-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .slider-container.show {
+            display: block;
+        }
+
+        .slider-group {
+            margin-bottom: 15px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 图片特效处理器</h1>
+            <p class="subtitle">上传图片，体验10种华丽视觉特效</p>
+        </header>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-icon">📷</div>
+            <p class="upload-text">拖拽图片到这里，或点击上传</p>
+            <button class="btn" onclick="document.getElementById('fileInput').click()">选择图片</button>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="effects-grid" id="effectsGrid">
+            <button class="effect-btn" data-effect="kaleidoscope">
+                <span class="icon">🔮</span>
+                <span>万花筒</span>
+            </button>
+            <button class="effect-btn" data-effect="mosaic">
+                <span class="icon">💎</span>
+                <span>马赛克玻璃</span>
+            </button>
+            <button class="effect-btn" data-effect="cards">
+                <span class="icon">🃏</span>
+                <span>重叠卡片</span>
+            </button>
+            <button class="effect-btn" data-effect="pixelate">
+                <span class="icon">👾</span>
+                <span>像素化</span>
+            </button>
+            <button class="effect-btn" data-effect="prism">
+                <span class="icon">🌈</span>
+                <span>棱镜折射</span>
+            </button>
+            <button class="effect-btn" data-effect="swirl">
+                <span class="icon">🌀</span>
+                <span>漩涡扭曲</span>
+            </button>
+            <button class="effect-btn" data-effect="ripple">
+                <span class="icon">💧</span>
+                <span>波纹水波</span>
+            </button>
+            <button class="effect-btn" data-effect="triangulate">
+                <span class="icon">📐</span>
+                <span>三角剖分</span>
+            </button>
+            <button class="effect-btn" data-effect="mirror">
+                <span class="icon">🪞</span>
+                <span>镜像拼贴</span>
+            </button>
+            <button class="effect-btn" data-effect="glitch">
+                <span class="icon">📺</span>
+                <span>故障艺术</span>
+            </button>
+        </div>
+
+        <div class="slider-container" id="sliderContainer">
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>特效强度</span>
+                    <span id="intensityValue">50</span>
+                </div>
+                <input type="range" id="intensity" min="1" max="100" value="50">
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在处理图片...</p>
+        </div>
+
+        <div class="canvas-section" id="canvasSection">
+            <div class="canvas-container">
+                <h3 class="canvas-title">📷 原始图片</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="originalCanvas"></canvas>
+                </div>
+            </div>
+            <div class="canvas-container">
+                <h3 class="canvas-title">✨ 特效预览</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="effectCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons" id="actionButtons" style="display: none;">
+            <button class="btn download-btn" onclick="downloadImage()">💾 下载图片</button>
+            <button class="btn reset-btn" onclick="resetImage()">🔄 重新上传</button>
+        </div>
+
+        <footer>
+            <p>使用 Canvas API 实现 | 所有处理在本地完成，不会上传图片</p>
+        </footer>
+    </div>
+
+    <script>
+        let originalImage = null;
+        let currentEffect = null;
+
+        const uploadSection = document.getElementById('uploadSection');
+        const fileInput = document.getElementById('fileInput');
+        const canvasSection = document.getElementById('canvasSection');
+        const originalCanvas = document.getElementById('originalCanvas');
+        const effectCanvas = document.getElementById('effectCanvas');
+        const originalCtx = originalCanvas.getContext('2d');
+        const effectCtx = effectCanvas.getContext('2d');
+        const loading = document.getElementById('loading');
+        const actionButtons = document.getElementById('actionButtons');
+        const sliderContainer = document.getElementById('sliderContainer');
+        const intensitySlider = document.getElementById('intensity');
+        const intensityValue = document.getElementById('intensityValue');
+
+        // 拖拽上传
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.classList.add('dragover');
+        });
+
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.classList.remove('dragover');
+        });
+
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                loadImage(file);
+            }
+        });
+
+        uploadSection.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                loadImage(file);
+            }
+        });
+
+        function loadImage(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    setupCanvases(img);
+                    uploadSection.style.display = 'none';
+                    canvasSection.classList.add('show');
+                    actionButtons.style.display = 'flex';
+                    sliderContainer.classList.add('show');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setupCanvases(img) {
+            const maxSize = 600;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxSize || height > maxSize) {
+                if (width > height) {
+                    height = (height / width) * maxSize;
+                    width = maxSize;
+                } else {
+                    width = (width / height) * maxSize;
+                    height = maxSize;
+                }
+            }
+
+            originalCanvas.width = effectCanvas.width = width;
+            originalCanvas.height = effectCanvas.height = height;
+
+            originalCtx.drawImage(img, 0, 0, width, height);
+            effectCtx.drawImage(img, 0, 0, width, height);
+        }
+
+        // 特效按钮
+        document.querySelectorAll('.effect-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.effect-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentEffect = btn.dataset.effect;
+                applyEffect(currentEffect);
+            });
+        });
+
+        intensitySlider.addEventListener('input', (e) => {
+            intensityValue.textContent = e.target.value;
+            if (currentEffect) {
+                applyEffect(currentEffect);
+            }
+        });
+
+        function applyEffect(effect) {
+            if (!originalImage) return;
+
+            loading.classList.add('show');
+
+            setTimeout(() => {
+                const intensity = intensitySlider.value / 50;
+
+                switch(effect) {
+                    case 'kaleidoscope':
+                        applyKaleidoscope(intensity);
+                        break;
+                    case 'mosaic':
+                        applyMosaic(intensity);
+                        break;
+                    case 'cards':
+                        applyCards(intensity);
+                        break;
+                    case 'pixelate':
+                        applyPixelate(intensity);
+                        break;
+                    case 'prism':
+                        applyPrism(intensity);
+                        break;
+                    case 'swirl':
+                        applySwirl(intensity);
+                        break;
+                    case 'ripple':
+                        applyRipple(intensity);
+                        break;
+                    case 'triangulate':
+                        applyTriangulate(intensity);
+                        break;
+                    case 'mirror':
+                        applyMirror(intensity);
+                        break;
+                    case 'glitch':
+                        applyGlitch(intensity);
+                        break;
+                }
+
+                loading.classList.remove('show');
+            }, 50);
+        }
+
+        // 1. 万花筒效果
+        function applyKaleidoscope(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const segments = Math.floor(6 + intensity * 6);
+
+            effectCtx.clearRect(0, 0, w, h);
+            effectCtx.save();
+
+            const centerX = w / 2;
+            const centerY = h / 2;
+            const radius = Math.max(w, h);
+
+            for (let i = 0; i < segments; i++) {
+                effectCtx.save();
+                effectCtx.translate(centerX, centerY);
+                effectCtx.rotate((i * 2 * Math.PI) / segments);
+
+                if (i % 2 === 1) {
+                    effectCtx.scale(-1, 1);
+                }
+
+                effectCtx.beginPath();
+                effectCtx.moveTo(0, 0);
+                effectCtx.arc(0, 0, radius, 0, Math.PI / (segments / 2));
+                effectCtx.closePath();
+                effectCtx.clip();
+
+                effectCtx.drawImage(originalCanvas, -centerX, -centerY);
+                effectCtx.restore();
+            }
+
+            effectCtx.restore();
+        }
+
+        // 2. 马赛克玻璃效果
+        function applyMosaic(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const tileSize = Math.max(5, 40 - intensity * 15);
+
+            effectCtx.clearRect(0, 0, w, h);
+
+            const imageData = originalCtx.getImageData(0, 0, w, h);
+
+            for (let y = 0; y < h; y += tileSize) {
+                for (let x = 0; x < w; x += tileSize) {
+                    const offsetX = (Math.random() - 0.5) * tileSize * 0.5 * intensity;
+                    const offsetY = (Math.random() - 0.5) * tileSize * 0.5 * intensity;
+
+                    const sampleX = Math.min(w - 1, Math.max(0, Math.floor(x + tileSize / 2)));
+                    const sampleY = Math.min(h - 1, Math.max(0, Math.floor(y + tileSize / 2)));
+                    const i = (sampleY * w + sampleX) * 4;
+
+                    const r = imageData.data[i];
+                    const g = imageData.data[i + 1];
+                    const b = imageData.data[i + 2];
+
+                    effectCtx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
+
+                    effectCtx.save();
+                    effectCtx.translate(x + tileSize / 2 + offsetX, y + tileSize / 2 + offsetY);
+                    effectCtx.rotate((Math.random() - 0.5) * 0.3 * intensity);
+
+                    // 绘制不规则多边形
+                    effectCtx.beginPath();
+                    const sides = 4 + Math.floor(Math.random() * 3);
+                    for (let s = 0; s < sides; s++) {
+                        const angle = (s / sides) * Math.PI * 2;
+                        const r = tileSize / 2 * (0.8 + Math.random() * 0.4);
+                        const px = Math.cos(angle) * r;
+                        const py = Math.sin(angle) * r;
+                        if (s === 0) effectCtx.moveTo(px, py);
+                        else effectCtx.lineTo(px, py);
+                    }
+                    effectCtx.closePath();
+                    effectCtx.fill();
+
+                    effectCtx.strokeStyle = 'rgba(255,255,255,0.3)';
+                    effectCtx.lineWidth = 1;
+                    effectCtx.stroke();
+
+                    effectCtx.restore();
+                }
+            }
+        }
+
+        // 3. 重叠卡片效果
+        function applyCards(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const cardCount = Math.floor(5 + intensity * 10);
+
+            effectCtx.clearRect(0, 0, w, h);
+            effectCtx.fillStyle = '#1a1a2e';
+            effectCtx.fillRect(0, 0, w, h);
+
+            const cardWidth = w * 0.6;
+            const cardHeight = h * 0.6;
+
+            for (let i = 0; i < cardCount; i++) {
+                effectCtx.save();
+
+                const x = w / 2 + (Math.random() - 0.5) * w * 0.4 * intensity;
+                const y = h / 2 + (Math.random() - 0.5) * h * 0.4 * intensity;
+                const rotation = (Math.random() - 0.5) * 0.5 * intensity;
+                const scale = 0.3 + Math.random() * 0.4;
+
+                effectCtx.translate(x, y);
+                effectCtx.rotate(rotation);
+                effectCtx.scale(scale, scale);
+
+                // 卡片阴影
+                effectCtx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+                effectCtx.shadowBlur = 20;
+                effectCtx.shadowOffsetX = 5;
+                effectCtx.shadowOffsetY = 5;
+
+                // 绘制卡片边框
+                effectCtx.fillStyle = '#fff';
+                effectCtx.fillRect(-cardWidth / 2 - 10, -cardHeight / 2 - 10, cardWidth + 20, cardHeight + 20);
+
+                // 绘制图片
+                effectCtx.drawImage(originalCanvas, -cardWidth / 2, -cardHeight / 2, cardWidth, cardHeight);
+
+                effectCtx.restore();
+            }
+        }
+
+        // 4. 像素化效果
+        function applyPixelate(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const pixelSize = Math.max(2, Math.floor(30 * intensity));
+
+            effectCtx.clearRect(0, 0, w, h);
+
+            // 先缩小
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = Math.ceil(w / pixelSize);
+            tempCanvas.height = Math.ceil(h / pixelSize);
+
+            tempCtx.drawImage(originalCanvas, 0, 0, tempCanvas.width, tempCanvas.height);
+
+            // 再放大
+            effectCtx.imageSmoothingEnabled = false;
+            effectCtx.drawImage(tempCanvas, 0, 0, w, h);
+            effectCtx.imageSmoothingEnabled = true;
+        }
+
+        // 5. 棱镜折射效果 (RGB分离)
+        function applyPrism(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const offset = Math.floor(10 * intensity);
+
+            effectCtx.clearRect(0, 0, w, h);
+
+            // 红色通道
+            effectCtx.globalCompositeOperation = 'source-over';
+            effectCtx.drawImage(originalCanvas, offset, 0);
+            const redData = effectCtx.getImageData(0, 0, w, h);
+
+            // 绿色通道
+            effectCtx.clearRect(0, 0, w, h);
+            effectCtx.drawImage(originalCanvas, 0, 0);
+            const greenData = effectCtx.getImageData(0, 0, w, h);
+
+            // 蓝色通道
+            effectCtx.clearRect(0, 0, w, h);
+            effectCtx.drawImage(originalCanvas, -offset, 0);
+            const blueData = effectCtx.getImageData(0, 0, w, h);
+
+            // 合并通道
+            const output = effectCtx.createImageData(w, h);
+            for (let i = 0; i < output.data.length; i += 4) {
+                output.data[i] = redData.data[i];
+                output.data[i + 1] = greenData.data[i + 1];
+                output.data[i + 2] = blueData.data[i + 2];
+                output.data[i + 3] = 255;
+            }
+
+            effectCtx.putImageData(output, 0, 0);
+        }
+
+        // 6. 漩涡扭曲效果
+        function applySwirl(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const sourceData = originalCtx.getImageData(0, 0, w, h);
+            const output = effectCtx.createImageData(w, h);
+
+            const centerX = w / 2;
+            const centerY = h / 2;
+            const radius = Math.min(w, h) / 2;
+            const twistAmount = intensity * 3;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const dx = x - centerX;
+                    const dy = y - centerY;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    let srcX = x, srcY = y;
+
+                    if (distance < radius) {
+                        const percent = (radius - distance) / radius;
+                        const theta = percent * percent * twistAmount;
+                        const sin = Math.sin(theta);
+                        const cos = Math.cos(theta);
+
+                        srcX = Math.floor(dx * cos - dy * sin + centerX);
+                        srcY = Math.floor(dx * sin + dy * cos + centerY);
+                    }
+
+                    srcX = Math.max(0, Math.min(w - 1, srcX));
+                    srcY = Math.max(0, Math.min(h - 1, srcY));
+
+                    const srcI = (srcY * w + srcX) * 4;
+                    const dstI = (y * w + x) * 4;
+
+                    output.data[dstI] = sourceData.data[srcI];
+                    output.data[dstI + 1] = sourceData.data[srcI + 1];
+                    output.data[dstI + 2] = sourceData.data[srcI + 2];
+                    output.data[dstI + 3] = sourceData.data[srcI + 3];
+                }
+            }
+
+            effectCtx.putImageData(output, 0, 0);
+        }
+
+        // 7. 波纹水波效果
+        function applyRipple(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const sourceData = originalCtx.getImageData(0, 0, w, h);
+            const output = effectCtx.createImageData(w, h);
+
+            const centerX = w / 2;
+            const centerY = h / 2;
+            const wavelength = 30 / intensity;
+            const amplitude = 10 * intensity;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const dx = x - centerX;
+                    const dy = y - centerY;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    const wave = Math.sin(distance / wavelength) * amplitude;
+                    const angle = Math.atan2(dy, dx);
+
+                    let srcX = Math.floor(x + Math.cos(angle) * wave);
+                    let srcY = Math.floor(y + Math.sin(angle) * wave);
+
+                    srcX = Math.max(0, Math.min(w - 1, srcX));
+                    srcY = Math.max(0, Math.min(h - 1, srcY));
+
+                    const srcI = (srcY * w + srcX) * 4;
+                    const dstI = (y * w + x) * 4;
+
+                    output.data[dstI] = sourceData.data[srcI];
+                    output.data[dstI + 1] = sourceData.data[srcI + 1];
+                    output.data[dstI + 2] = sourceData.data[srcI + 2];
+                    output.data[dstI + 3] = sourceData.data[srcI + 3];
+                }
+            }
+
+            effectCtx.putImageData(output, 0, 0);
+        }
+
+        // 8. 三角剖分效果 (Low Poly)
+        function applyTriangulate(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+            const pointCount = Math.floor(50 + intensity * 200);
+
+            effectCtx.clearRect(0, 0, w, h);
+
+            const imageData = originalCtx.getImageData(0, 0, w, h);
+
+            // 生成随机点
+            const points = [];
+            points.push([0, 0], [w, 0], [0, h], [w, h]);
+            for (let i = 0; i < pointCount; i++) {
+                points.push([Math.random() * w, Math.random() * h]);
+            }
+
+            // 简单的三角剖分 (使用 Delaunay-like approach)
+            const triangles = delaunayTriangulate(points, w, h);
+
+            triangles.forEach(tri => {
+                const [p1, p2, p3] = tri;
+                const centerX = (p1[0] + p2[0] + p3[0]) / 3;
+                const centerY = (p1[1] + p2[1] + p3[1]) / 3;
+
+                const sx = Math.max(0, Math.min(w - 1, Math.floor(centerX)));
+                const sy = Math.max(0, Math.min(h - 1, Math.floor(centerY)));
+                const i = (sy * w + sx) * 4;
+
+                const r = imageData.data[i];
+                const g = imageData.data[i + 1];
+                const b = imageData.data[i + 2];
+
+                effectCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+                effectCtx.beginPath();
+                effectCtx.moveTo(p1[0], p1[1]);
+                effectCtx.lineTo(p2[0], p2[1]);
+                effectCtx.lineTo(p3[0], p3[1]);
+                effectCtx.closePath();
+                effectCtx.fill();
+            });
+        }
+
+        // 简单的三角剖分实现
+        function delaunayTriangulate(points, w, h) {
+            const triangles = [];
+            const gridSize = 50;
+
+            for (let y = 0; y < h; y += gridSize) {
+                for (let x = 0; x < w; x += gridSize) {
+                    const nearPoints = points.filter(p =>
+                        p[0] >= x - gridSize && p[0] <= x + gridSize * 2 &&
+                        p[1] >= y - gridSize && p[1] <= y + gridSize * 2
+                    ).slice(0, 6);
+
+                    if (nearPoints.length >= 3) {
+                        triangles.push([nearPoints[0], nearPoints[1], nearPoints[2]]);
+                        if (nearPoints.length >= 4) {
+                            triangles.push([nearPoints[0], nearPoints[2], nearPoints[3]]);
+                        }
+                    }
+                }
+            }
+
+            return triangles;
+        }
+
+        // 9. 镜像拼贴效果
+        function applyMirror(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+
+            effectCtx.clearRect(0, 0, w, h);
+
+            const hw = w / 2;
+            const hh = h / 2;
+
+            // 左上
+            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
+
+            // 右上 (水平翻转)
+            effectCtx.save();
+            effectCtx.translate(w, 0);
+            effectCtx.scale(-1, 1);
+            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
+            effectCtx.restore();
+
+            // 左下 (垂直翻转)
+            effectCtx.save();
+            effectCtx.translate(0, h);
+            effectCtx.scale(1, -1);
+            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
+            effectCtx.restore();
+
+            // 右下 (双向翻转)
+            effectCtx.save();
+            effectCtx.translate(w, h);
+            effectCtx.scale(-1, -1);
+            effectCtx.drawImage(originalCanvas, 0, 0, hw, hh, 0, 0, hw, hh);
+            effectCtx.restore();
+
+            // 添加混合效果
+            if (intensity > 1) {
+                effectCtx.globalAlpha = 0.3;
+                effectCtx.globalCompositeOperation = 'overlay';
+                effectCtx.drawImage(originalCanvas, 0, 0, w, h);
+                effectCtx.globalAlpha = 1;
+                effectCtx.globalCompositeOperation = 'source-over';
+            }
+        }
+
+        // 10. 故障艺术效果 (Glitch)
+        function applyGlitch(intensity) {
+            const w = effectCanvas.width;
+            const h = effectCanvas.height;
+
+            effectCtx.drawImage(originalCanvas, 0, 0);
+
+            const sliceCount = Math.floor(5 + intensity * 15);
+            const imageData = effectCtx.getImageData(0, 0, w, h);
+
+            for (let i = 0; i < sliceCount; i++) {
+                const y = Math.floor(Math.random() * h);
+                const sliceHeight = Math.floor(Math.random() * 20 * intensity) + 1;
+                const offset = Math.floor((Math.random() - 0.5) * 30 * intensity);
+
+                const sliceData = effectCtx.getImageData(0, y, w, sliceHeight);
+                effectCtx.putImageData(sliceData, offset, y);
+            }
+
+            // RGB 分离故障
+            const finalData = effectCtx.getImageData(0, 0, w, h);
+            const rgbOffset = Math.floor(5 * intensity);
+
+            for (let y = 0; y < h; y++) {
+                if (Math.random() < 0.1 * intensity) {
+                    for (let x = 0; x < w; x++) {
+                        const i = (y * w + x) * 4;
+                        const ri = (y * w + Math.min(w - 1, x + rgbOffset)) * 4;
+                        const bi = (y * w + Math.max(0, x - rgbOffset)) * 4;
+
+                        finalData.data[i] = imageData.data[ri];
+                        finalData.data[i + 2] = imageData.data[bi + 2];
+                    }
+                }
+            }
+
+            effectCtx.putImageData(finalData, 0, 0);
+
+            // 添加扫描线
+            effectCtx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            for (let y = 0; y < h; y += 4) {
+                effectCtx.fillRect(0, y, w, 2);
+            }
+        }
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = `effect-${currentEffect || 'image'}.png`;
+            link.href = effectCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function resetImage() {
+            originalImage = null;
+            currentEffect = null;
+            uploadSection.style.display = 'block';
+            canvasSection.classList.remove('show');
+            actionButtons.style.display = 'none';
+            sliderContainer.classList.remove('show');
+            document.querySelectorAll('.effect-btn').forEach(b => b.classList.remove('active'));
+            fileInput.value = '';
+        }
+    </script>
+</body>
+</html>
